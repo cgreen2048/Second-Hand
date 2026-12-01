@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://dro3o8pism5ij"
+
+[deps]
+
+files=["res://textures/Interiors_Furniture/Contents.group.translation", "res://textures/Interiors_Furniture/Contents.edition.translation", "res://textures/Interiors_Furniture/Contents.width.translation", "res://textures/Interiors_Furniture/Contents.depth.translation", "res://textures/Interiors_Furniture/Contents.height.translation", "res://textures/Interiors_Furniture/Contents.triangles.translation"]
+
+source_file="res://textures/Interiors_Furniture/Contents.csv"
+dest_files=["res://textures/Interiors_Furniture/Contents.group.translation", "res://textures/Interiors_Furniture/Contents.edition.translation", "res://textures/Interiors_Furniture/Contents.width.translation", "res://textures/Interiors_Furniture/Contents.depth.translation", "res://textures/Interiors_Furniture/Contents.height.translation", "res://textures/Interiors_Furniture/Contents.triangles.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

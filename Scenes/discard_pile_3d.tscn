@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/card_pile_3d.gd" id="1_pile"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pick"]
+resource_local_to_scene = true
+size = Vector3(0.445, 0.02, 0.62)
+
+[node name="DiscardPile" type="Area3D"]
+collision_mask = 0
+script = ExtResource("1_pile")
+collection_name = "Discard Pile"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.01, 0)
+shape = SubResource("BoxShape3D_pick")

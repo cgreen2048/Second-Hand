@@ -22,6 +22,10 @@ window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 mouse_cursor/custom_image="uid://d0d54hujj28g6"
 
+[filesystem]
+
+import/blender/enabled=false
+
 [gui]
 
 theme/default_theme_scale=0.7

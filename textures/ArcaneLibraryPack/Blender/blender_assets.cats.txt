@@ -1,0 +1,7 @@
+# Asset catalogs for Arcane Library Pack
+VERSION 1
+888453fc-a344-5856-b58a-3cdcc2060717:Arcane Library Pack:ArcaneLibraryPack
+ca1faee2-3aae-5382-9ade-4618c24d6262:Arcane Library Pack/Architecture:ArcaneLibraryPack-Architecture
+71671f1a-2c77-5d17-814f-f4466251a690:Arcane Library Pack/Furniture:ArcaneLibraryPack-Furniture
+ad198fc2-0e22-5db7-bb65-32c3f357a903:Arcane Library Pack/Magic:ArcaneLibraryPack-Magic
+1d7bfc42-8eda-53c1-a8e3-884ad21ab80b:Arcane Library Pack/Props:ArcaneLibraryPack-Props

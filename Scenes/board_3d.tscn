@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/board_3d.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://Scenes/card_slot_3d.tscn" id="2_slot"]
+
+[node name="Board" type="Node3D" node_paths=PackedStringArray("p1_card_slots", "p2_card_slots")]
+script = ExtResource("1_script")
+p1_card_slots = [NodePath("CardSlot11"), NodePath("CardSlot12"), NodePath("CardSlot13"), NodePath("CardSlot14")]
+p2_card_slots = [NodePath("CardSlot21"), NodePath("CardSlot22"), NodePath("CardSlot23"), NodePath("CardSlot24")]
+
+[node name="CardSlot11" parent="." instance=ExtResource("2_slot")]
+position = Vector3(-0.9, 0, 0.4)
+
+[node name="CardSlot12" parent="." instance=ExtResource("2_slot")]
+position = Vector3(-0.3, 0, 0.4)
+
+[node name="CardSlot13" parent="." instance=ExtResource("2_slot")]
+position = Vector3(0.3, 0, 0.4)
+
+[node name="CardSlot14" parent="." instance=ExtResource("2_slot")]
+position = Vector3(0.9, 0, 0.4)
+
+[node name="CardSlot21" parent="." instance=ExtResource("2_slot")]
+position = Vector3(-0.9, 0, -0.4)
+
+[node name="CardSlot22" parent="." instance=ExtResource("2_slot")]
+position = Vector3(-0.3, 0, -0.4)
+
+[node name="CardSlot23" parent="." instance=ExtResource("2_slot")]
+position = Vector3(0.3, 0, -0.4)
+
+[node name="CardSlot24" parent="." instance=ExtResource("2_slot")]
+position = Vector3(0.9, 0, -0.4)

@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://dxsel5jwbdvl"]
+
+[ext_resource type="Script" uid="uid://dfdtjho3vhuke" path="res://Scripts/player_3d.gd" id="1_exd6r"]
+[ext_resource type="Script" uid="uid://drppeia4q7me0" path="res://Scripts/hand_3d.gd" id="1_hsehg"]
+[ext_resource type="PackedScene" path="res://Scenes/deck_3d.tscn" id="1_pll4t"]
+[ext_resource type="PackedScene" uid="uid://cnmja38q2xrvx" path="res://Scenes/graveyard_3d.tscn" id="2_hsehg"]
+[ext_resource type="PackedScene" path="res://Scenes/discard_pile_3d.tscn" id="3_exd6r"]
+
+[sub_resource type="GDScript" id="GDScript_pll4t"]
+script/source = "extends Node3D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
+[node name="Player" type="Node3D" unique_id=1253681548]
+script = ExtResource("1_exd6r")
+
+[node name="InputManager" type="Node3D" parent="." unique_id=1360476185]
+script = SubResource("GDScript_pll4t")
+
+[node name="Hand" type="Node3D" parent="." unique_id=1277018084]
+script = ExtResource("1_hsehg")
+
+[node name="Deck" parent="." unique_id=218419530 instance=ExtResource("1_pll4t")]
+
+[node name="DiscardPile" parent="." unique_id=471849131 instance=ExtResource("3_exd6r")]
+
+[node name="Graveyard" parent="." unique_id=837326279 instance=ExtResource("2_hsehg")]

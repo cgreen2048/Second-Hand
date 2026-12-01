@@ -1,0 +1,187 @@
+[gd_scene format=3 uid="uid://c51ckbh4ddeqj"]
+
+[ext_resource type="PackedScene" path="res://Scenes/board_3d.tscn" id="1_board"]
+[ext_resource type="Script" uid="uid://cc1mbycimcg2" path="res://game_match.gd" id="1_fmu2u"]
+[ext_resource type="Texture2D" uid="uid://buqprqr7sj8vr" path="res://textures/plank_flooring_04_4k.blend/textures/plank_flooring_04_diff_4k.jpg" id="1_h81tn"]
+[ext_resource type="Texture2D" uid="uid://m1s3rxc8iaba" path="res://textures/wooden_panels_4k.blend/textures/wooden_panels_diff_4k.jpg" id="1_n8pmk"]
+[ext_resource type="Texture2D" uid="uid://c6q233ratei87" path="res://textures/ArcaneLibraryPack/Textures/Wood/T_Arcane_Wood_BaseColor.png" id="1_tjy67"]
+[ext_resource type="Texture2D" uid="uid://c2ostn77y7cyh" path="res://textures/ArcaneLibraryPack/Textures/Wood/T_Arcane_Wood_MetallicSmoothness.png" id="2_n8pmk"]
+[ext_resource type="Texture2D" uid="uid://dk385fvqxuin5" path="res://textures/ArcaneLibraryPack/Textures/Wood/T_Arcane_Wood_Normal.png" id="3_h81tn"]
+[ext_resource type="PackedScene" uid="uid://dxsel5jwbdvl" path="res://Scenes/player_3d.tscn" id="8_blb6k"]
+[ext_resource type="PackedScene" uid="uid://dcgpcc3f7mcnt" path="res://Scenes/opponent_3d.tscn" id="11_opponent"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rchc5"]
+size = Vector3(4, 1, 3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rchc5"]
+albedo_color = Color(0.22745098, 0.14117648, 0.08627451, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1lid3"]
+size = Vector3(24, 0, 32)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5flk4"]
+albedo_texture = ExtResource("1_h81tn")
+uv1_scale = Vector3(0.1, 0.1, 0.1)
+uv1_triplanar = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_44ye3"]
+size = Vector3(0.01, 14, 32)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7a0i8"]
+albedo_texture = ExtResource("1_n8pmk")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_q745n"]
+size = Vector3(0.01, 32, 14)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ip3se"]
+size = Vector3(24, 14, 0.01)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2dhqb"]
+albedo_texture = ExtResource("1_tjy67")
+metallic = 1.0
+metallic_texture = ExtResource("2_n8pmk")
+normal_enabled = true
+normal_texture = ExtResource("3_h81tn")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+grow = true
+
+[node name="GameMatch" type="Node3D" unique_id=2042588988 node_paths=PackedStringArray("board", "player", "opponent")]
+script = ExtResource("1_fmu2u")
+board = NodePath("Board")
+player = NodePath("Player")
+opponent = NodePath("Opponent")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=201430518]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 2.7379317, 2.5275102)
+current = true
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1506973006]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 19.570871, 0)
+light_color = Color(0.9098039, 0.8627451, 0.76862746, 1)
+
+[node name="Table" type="StaticBody3D" parent="." unique_id=1464137806]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Table" unique_id=2095191308]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_rchc5")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Table/CollisionShape3D" unique_id=1149045301]
+size = Vector3(4, 1, 3)
+material = SubResource("StandardMaterial3D_rchc5")
+
+[node name="Board" parent="." unique_id=1717215706 instance=ExtResource("1_board")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.001, 0)
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=1437153066]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=1126059504]
+shape = SubResource("BoxShape3D_1lid3")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Floor/CollisionShape3D" unique_id=120684420]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0048446655, -1.7881393e-06, 0.0071692467)
+size = Vector3(24, 0.01, 32)
+material = SubResource("StandardMaterial3D_5flk4")
+
+[node name="RightWall" type="StaticBody3D" parent="." unique_id=448232840]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RightWall" unique_id=1026393006]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 7, 0)
+shape = SubResource("BoxShape3D_44ye3")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="RightWall/CollisionShape3D" unique_id=421625679]
+size = Vector3(0.01, 14, 32)
+material = SubResource("StandardMaterial3D_7a0i8")
+
+[node name="LeftWall" type="StaticBody3D" parent="." unique_id=988724750]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LeftWall" unique_id=510975020]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 12, 7, 0)
+shape = SubResource("BoxShape3D_q745n")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="LeftWall/CollisionShape3D" unique_id=312538475]
+size = Vector3(0.01, 32, 14)
+material = SubResource("StandardMaterial3D_7a0i8")
+
+[node name="FrontWall" type="StaticBody3D" parent="." unique_id=1511980060]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FrontWall" unique_id=733570214]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, 16)
+shape = SubResource("BoxShape3D_ip3se")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="FrontWall/CollisionShape3D" unique_id=1286742130]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04408574, -0.012823582, -0.03433609)
+size = Vector3(24, 14, 0.01)
+material = SubResource("StandardMaterial3D_2dhqb")
+
+[node name="PileStarts" type="Node3D" parent="." unique_id=1322842109]
+
+[node name="PlayerDeck" type="Marker3D" parent="PileStarts" unique_id=1504555661]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 1.44, 1.001, 1.05)
+
+[node name="PlayerDiscardPile" type="Marker3D" parent="PileStarts" unique_id=1068104636]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1.44, 1.001, 1.05)
+
+[node name="PlayerGraveyard" type="Marker3D" parent="PileStarts" unique_id=948354725]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1.44, 1.001, 0.401)
+
+[node name="OpponentDeck" type="Marker3D" parent="PileStarts" unique_id=385110094]
+transform = Transform3D(1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, 1, -1.44, 1.001, -1.05)
+
+[node name="OpponentDiscardPile" type="Marker3D" parent="PileStarts" unique_id=192812110]
+transform = Transform3D(1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, 1, 1.44, 1.001, -1.05)
+
+[node name="OpponentGraveyard" type="Marker3D" parent="PileStarts" unique_id=1827949779]
+transform = Transform3D(1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, 1, 1.44, 1.001, -0.401)
+
+[node name="HandStarts" type="Node3D" parent="." unique_id=1085636706]
+
+[node name="PlayerHand" type="Marker3D" parent="HandStarts" unique_id=1950186903]
+transform = Transform3D(-1, 0, 0, 0, 0.8660254, -0.5, 0, -0.5, -0.8660254, 0, 1.1, 1.6)
+
+[node name="OpponentHand" type="Marker3D" parent="HandStarts" unique_id=585396474]
+transform = Transform3D(1, 0, 0, 0, 0.9463303, 0.32320127, 0, -0.32320127, 0.9463303, 0, 1.928172, -1.641683)
+
+[node name="DrawnCard" type="Marker3D" parent="HandStarts" unique_id=1356752895]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 2.15, 1.3)
+
+[node name="Player" parent="." unique_id=1253681548 instance=ExtResource("8_blb6k")]
+
+[node name="Hand" parent="Player" index="1" unique_id=1277018084 node_paths=PackedStringArray("start_marker", "draw_card_marker")]
+start_marker = NodePath("../../HandStarts/PlayerHand")
+draw_card_marker = NodePath("../../HandStarts/DrawnCard")
+
+[node name="Deck" parent="Player" index="2" unique_id=218419530 node_paths=PackedStringArray("start_marker")]
+start_marker = NodePath("../../PileStarts/PlayerDeck")
+
+[node name="DiscardPile" parent="Player" index="3" unique_id=471849131 node_paths=PackedStringArray("start_marker")]
+start_marker = NodePath("../../PileStarts/PlayerDiscardPile")
+
+[node name="Graveyard" parent="Player" index="4" unique_id=837326279 node_paths=PackedStringArray("start_marker")]
+start_marker = NodePath("../../PileStarts/PlayerGraveyard")
+
+[node name="Opponent" parent="." unique_id=1923776336 instance=ExtResource("11_opponent")]
+
+[node name="Hand" parent="Opponent" index="0" unique_id=1177045376 node_paths=PackedStringArray("start_marker")]
+start_marker = NodePath("../../HandStarts/OpponentHand")
+
+[node name="Deck" parent="Opponent" index="1" unique_id=235565978 node_paths=PackedStringArray("start_marker")]
+start_marker = NodePath("../../PileStarts/OpponentDeck")
+
+[node name="DiscardPile" parent="Opponent" index="2" unique_id=212649064 node_paths=PackedStringArray("start_marker")]
+start_marker = NodePath("../../PileStarts/OpponentDiscardPile")
+
+[node name="Graveyard" parent="Opponent" index="3" unique_id=837326279 node_paths=PackedStringArray("start_marker")]
+start_marker = NodePath("../../PileStarts/OpponentGraveyard")
+
+[editable path="Player"]
+[editable path="Opponent"]

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b44m4fmi8l1k0"]
+
+[ext_resource type="Script" uid="uid://cuywgbkjm0ghr" path="res://Scripts/tabletop_mock.gd" id="1"]
+
+[node name="Tabletop" type="Node3D" unique_id=562460724]
+script = ExtResource("1")
