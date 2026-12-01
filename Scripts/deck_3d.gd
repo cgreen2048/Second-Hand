@@ -48,6 +48,7 @@ func generate_random_card_deck() -> void:
 		card.setup(definition_id, owner_player)
 		card.rotation = Vector3(-PI / 2.0, tilt, 0.0)
 		card.position.y = height
+		card.set_collision_layer_value(1, false)
 		card.input_ray_pickable = false
 		add_child(card)
 		deck.append(card)
@@ -63,6 +64,7 @@ func draw_card() -> Card3D:
 	var deck_pose := card.global_transform
 	remove_child(card)
 	card.transform = deck_pose
+	card.set_collision_layer_value(1, true)
 	card.input_ray_pickable = true
 	_update_pick_shape()
 	return card

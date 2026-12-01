@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c51ckbh4ddeqj"]
 
 [ext_resource type="PackedScene" path="res://Scenes/board_3d.tscn" id="1_board"]
-[ext_resource type="Script" uid="uid://cc1mbycimcg2" path="res://game_match.gd" id="1_fmu2u"]
+[ext_resource type="Script" uid="uid://cc1mbycimcg2" path="res://game_manager_3d.gd" id="1_fmu2u"]
 [ext_resource type="Texture2D" uid="uid://buqprqr7sj8vr" path="res://textures/plank_flooring_04_4k.blend/textures/plank_flooring_04_diff_4k.jpg" id="1_h81tn"]
 [ext_resource type="Texture2D" uid="uid://m1s3rxc8iaba" path="res://textures/wooden_panels_4k.blend/textures/wooden_panels_diff_4k.jpg" id="1_n8pmk"]
 [ext_resource type="Texture2D" uid="uid://c6q233ratei87" path="res://textures/ArcaneLibraryPack/Textures/Wood/T_Arcane_Wood_BaseColor.png" id="1_tjy67"]

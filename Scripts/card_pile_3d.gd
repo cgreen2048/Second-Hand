@@ -28,6 +28,8 @@ func add_card(new_card: Card3D, yaw_angle = null) -> Card3D:
 		yaw_angle = deg_to_rad(float(randi_range(-5, 5)))
 		
 	new_card.reparent(self, true)
+	new_card.set_collision_layer_value(1, false)
+	new_card.input_ray_pickable = false
 	cards.append(new_card)
 	new_card.setup(new_card.definition_id, owner_player)
 

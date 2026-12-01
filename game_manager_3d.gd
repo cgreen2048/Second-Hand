@@ -1,3 +1,4 @@
+class_name GameManager3D
 extends Node3D
 
 @export var board : Board3D
