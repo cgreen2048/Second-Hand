@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cwinylr1lqsj"
 path.s3tc="res://.godot/imported/effect_piercing.png-0948cce42e1b8176d13ef855f83f1421.s3tc.ctex"
+path.etc2="res://.godot/imported/effect_piercing.png-0948cce42e1b8176d13ef855f83f1421.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/UI/effect_piercing.png"
-dest_files=["res://.godot/imported/effect_piercing.png-0948cce42e1b8176d13ef855f83f1421.s3tc.ctex"]
+dest_files=["res://.godot/imported/effect_piercing.png-0948cce42e1b8176d13ef855f83f1421.s3tc.ctex", "res://.godot/imported/effect_piercing.png-0948cce42e1b8176d13ef855f83f1421.etc2.ctex"]
 
 [params]
 

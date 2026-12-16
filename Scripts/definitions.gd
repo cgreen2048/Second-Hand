@@ -7,7 +7,7 @@ const PLAYER_TWO = 2
 const COLLISION_MASK_CARD = 1
 const COLLISION_MASK_CARD_SLOT = 2
 const COLLISION_MASK_PILE = 4
-const COLLISION_MASK_INTERACTIVE = COLLISION_MASK_CARD | COLLISION_MASK_PILE
+const COLLISION_MASK_INTERACTIVE = COLLISION_MASK_CARD | COLLISION_MASK_CARD_SLOT | COLLISION_MASK_PILE
 
 enum CardType {
 	BOARD,
@@ -26,21 +26,23 @@ enum SpecialEffects {
 const EFFECT_STYLES := {
 	SpecialEffects.START_TURN: ["start_turn", "#FFB333", ""],
 	SpecialEffects.FALTER: ["falter", "#FFB333", "Puts blocker in Faltered status"],
-	SpecialEffects.DEATHTOUCH: ["deathtouch", "#7F01FE", "Kills anything that it attacks"],
-	SpecialEffects.RETALIATION: ["retaliation", "#bec4ca", "When [color=#69CCF0]blocking[/color], \ntakes its killer down with it"],
-	SpecialEffects.PIERCING: ["piercing", "#780606", "The defender must block any \nleftover [color=#FF7D78]attack damage[/color] or take HP damage"],
+	SpecialEffects.DEATHTOUCH: ["deathtouch", "#D5A2FF", "Kills anything that it attacks"],
+	SpecialEffects.RETALIATION: ["retaliation", "#bec4ca", "When [color=#79EBCB]blocking[/color], \ntakes its killer down with it"],
+	SpecialEffects.PIERCING: ["piercing", "#FF7795", "The defender must block any \nleftover [color=#FF9B63]attack damage[/color] or take HP damage"],
 	SpecialEffects.BONUS: ["bonus", "#4EA847", ""],
 }
 
-const ADJACENCY_EFFECT_LABEL := "[img=16x16]res://Assets/UI/effect_adjacency.png[/img] [b][color=#F4F2ED]Adjacent Cards[/color][/b]"
+const ADJACENCY_EFFECT_COLOR := "#F4F2ED"
+const ADJACENCY_EFFECT_LABEL := "[img=16x16]res://Assets/UI/effect_adjacency.png[/img] [b][color=" + ADJACENCY_EFFECT_COLOR + "]Adjacent Cards[/color][/b]"
 
 static func format_effect(effect: SpecialEffects, label: String) -> String:
 	var style: Array = EFFECT_STYLES[effect]
-	return "[img=16x16]res://Assets/UI/effect_%s.png[/img] [b][color=%s]%s[/color][/b]: %s" % [style[0], style[1], label, style[2]]
+	return "[img=16x16]res://Assets/UI/effect_%s.png[/img] [b][color=%s]%s[/color][/b]: %s" % [style[0], style[1], label, "" if label == "Faltered" else style[2]]
 
 const CARDS = {
 	"knight": {
 		"display_name": "Knight",
+		"texture": preload("res://textures/CardSprites/ComposedCards/Knight.png"),
 		"adjacency_effects": Vector2i.ZERO,
 		"attack": 4,
 		"block": 3,
@@ -49,16 +51,18 @@ const CARDS = {
 		},
 		"card_type": CardType.BOARD
 	},
-	"tank": {
-		"display_name": "Tank",
+	"warden": {
+		"display_name": "Warden",
+		"texture": preload("res://textures/CardSprites/ComposedCards/Warden.png"),
 		"adjacency_effects": Vector2i.ZERO,
 		"attack": 1,
 		"block": 5,
 		"special_effects": {},
 		"card_type": CardType.BOARD
 	},
-	"goblin": {
-		"display_name": "Goblin",
+	"cave_bat": {
+		"display_name": "Cave Bat",
+		"texture": preload("res://textures/CardSprites/ComposedCards/medieval-bat.png"),
 		"adjacency_effects": Vector2i.ZERO,
 		"attack": 1,
 		"block": 1,
@@ -67,69 +71,72 @@ const CARDS = {
 		},
 		"card_type": CardType.BOARD
 	},
-	# Block is a destruction threshold, not cumulative HP. Defenses must have
-	# starting-stat counters; durable/stacking support needs a vulnerable setup.
-	# Reliable generalist, aggressive fighter, and a temporary defensive wall.
-	"bladeguard": {
-		"display_name": "Bladeguard",
+	"swordsman": {
+		"display_name": "Swordsman",
+		"texture": preload("res://textures/CardSprites/ComposedCards/medieval-swordsman.png"),
 		"attack": 3,
 		"block": 4,
 		"adjacency_effects": Vector2i.ZERO,
 		"special_effects": {},
 		"card_type": CardType.BOARD
 	},
-	"raider": {
-		"display_name": "Raider",
+	"striker": {
+		"display_name": "Striker",
+		"texture": preload("res://textures/CardSprites/ComposedCards/Striker.png"),
 		"attack": 5,
 		"block": 2,
 		"adjacency_effects": Vector2i.ZERO,
 		"special_effects": {},
 		"card_type": CardType.BOARD
 	},
-	"bulwark": {
-		"display_name": "Bulwark",
+	"skeleton": {
+		"display_name": "Skeleton",
+		"texture": preload("res://textures/CardSprites/ComposedCards/Skeleton.png"),
 		"attack": 0,
 		"block": 4,
 		"adjacency_effects": Vector2i.ZERO,
 		"special_effects": {SpecialEffects.RETALIATION: 1, SpecialEffects.START_TURN: Vector2i(0, -1)},
 		"card_type": CardType.BOARD
 	},
-	# Fragile breakthrough attackers; the siege engine deteriorates each turn.
-	"lancer": {
-		"display_name": "Lancer",
+	"archer": {
+		"display_name": "Archer",
+		"texture": preload("res://textures/CardSprites/ComposedCards/Archer.png"),
 		"attack": 5,
 		"block": 1,
 		"adjacency_effects": Vector2i.ZERO,
 		"special_effects": {SpecialEffects.PIERCING: 1},
 		"card_type": CardType.BOARD
 	},
-	"siegebreaker": {
-		"display_name": "Siegebreaker",
+	"skeleton_archer": {
+		"display_name": "Skeleton Archer",
+		"texture": preload("res://textures/CardSprites/ComposedCards/SkeletonArcher.png"),
 		"attack": 6,
 		"block": 1,
 		"adjacency_effects": Vector2i.ZERO,
 		"special_effects": {SpecialEffects.PIERCING: 1, SpecialEffects.START_TURN: Vector2i(-2, 0)},
 		"card_type": CardType.BOARD
 	},
-	# Low-stat removal, defensive retaliation, and attack suppression.
-	"venomblade": {
-		"display_name": "Venomblade",
+	"ghost": {
+		"display_name": "Ghost",
+		"texture": preload("res://textures/CardSprites/ComposedCards/medieval-ghost.png"),
 		"attack": 1,
 		"block": 1,
 		"adjacency_effects": Vector2i.ZERO,
 		"special_effects": {SpecialEffects.DEATHTOUCH: 1},
 		"card_type": CardType.BOARD
 	},
-	"thornwarden": {
-		"display_name": "Thornwarden",
-		"attack": 1,
+	"paladin": {
+		"display_name": "Paladin",
+		"texture": preload("res://textures/CardSprites/ComposedCards/Paladin.png"),
+		"attack": 3,
 		"block": 3,
 		"adjacency_effects": Vector2i.ZERO,
 		"special_effects": {SpecialEffects.RETALIATION: 1},
 		"card_type": CardType.BOARD
 	},
-	"hexweaver": {
-		"display_name": "Hexweaver",
+	"elf_archer": {
+		"display_name": "Elf Archer",
+		"texture": preload("res://textures/CardSprites/ComposedCards/ElfArcher.png"),
 		"attack": 2,
 		"block": 2,
 		"adjacency_effects": Vector2i.ZERO,
@@ -137,24 +144,27 @@ const CARDS = {
 		"card_type": CardType.BOARD
 	},
 	# Scaling threats start weak and reward surviving multiple owner turns.
-	"seedling": {
-		"display_name": "Seedling",
+	"quickslasher": {
+		"display_name": "Quickslasher",
+		"texture": preload("res://textures/CardSprites/ComposedCards/Quickslasher.png"),
 		"attack": 1,
 		"block": 2,
 		"adjacency_effects": Vector2i.ZERO,
 		"special_effects": {SpecialEffects.START_TURN: Vector2i(1, 0)},
 		"card_type": CardType.BOARD
 	},
-	"stoneheart": {
-		"display_name": "Stoneheart",
+	"golem": {
+		"display_name": "Golem",
+		"texture": preload("res://textures/CardSprites/ComposedCards/medieval-golem.png"),
 		"attack": 0,
-		"block": 2,
+		"block": 3,
 		"adjacency_effects": Vector2i.ZERO,
 		"special_effects": {SpecialEffects.START_TURN: Vector2i(0, 1)},
 		"card_type": CardType.BOARD
 	},
-	"chronodrake": {
-		"display_name": "Chronodrake",
+	"lightsmith": {
+		"display_name": "Lightsmith",
+		"texture": preload("res://textures/CardSprites/ComposedCards/Lightsmith.png"),
 		"attack": 1,
 		"block": 1,
 		"adjacency_effects": Vector2i.ZERO,
@@ -162,74 +172,83 @@ const CARDS = {
 		"card_type": CardType.BOARD
 	},
 	# Immediate power trades away longevity.
-	"berserker": {
-		"display_name": "Berserker",
+	"battle_orc": {
+		"display_name": "Battle Orc",
+		"texture": preload("res://textures/CardSprites/ComposedCards/Orc.png"),
 		"attack": 6,
 		"block": 1,
 		"adjacency_effects": Vector2i.ZERO,
-		"special_effects": {SpecialEffects.START_TURN: Vector2i(-2, -1)},
+		"special_effects": {SpecialEffects.START_TURN: Vector2i(-2, -1), SpecialEffects.FALTER: 1},
 		"card_type": CardType.BOARD
 	},
-	"glass_oracle": {
-		"display_name": "Glass Oracle",
-		"attack": 4,
+	"Cleaver": {
+		"display_name": "Cleaver",
+		"texture": preload("res://textures/CardSprites/ComposedCards/Cleaver.png"),
+		"attack": 5,
 		"block": 1,
 		"adjacency_effects": Vector2i.ZERO,
 		"special_effects": {SpecialEffects.FALTER: 1, SpecialEffects.START_TURN: Vector2i(-1, 0)},
 		"card_type": CardType.BOARD
 	},
 	# Extra actions require protecting a non-attacking, deteriorating support.
-	"timekeeper": {
-		"display_name": "Timekeeper",
+	"cat": {
+		"display_name": "Cat :)",
+		"texture": preload("res://textures/CardSprites/ComposedCards/Cat.png"),
 		"attack": 0,
-		"block": 1,
+		"block": 0,
 		"adjacency_effects": Vector2i.ZERO,
-		"special_effects": {SpecialEffects.BONUS: 1, SpecialEffects.START_TURN: Vector2i(0, -1)},
+		"special_effects": {SpecialEffects.BONUS: 1, SpecialEffects.DEATHTOUCH: 1},
 		"card_type": CardType.BOARD
 	},
 	# Adjacency affects immediate friendly neighbors only.
-	"war_drummer": {
-		"display_name": "War Drummer",
+	"sound_warrior": {
+		"display_name": "Sound Warrior",
+		"texture": preload("res://textures/CardSprites/ComposedCards/SoundWarrior.png"),
 		"attack": 2,
-		"block": 1,
+		"block": 2,
 		"adjacency_effects": Vector2i(1, 0),
 		"special_effects": {},
 		"card_type": CardType.BOARD
 	},
 	"shield_bearer": {
 		"display_name": "Shield Bearer",
+		"texture": preload("res://textures/CardSprites/ComposedCards/ShieldBearer.png"),
 		"attack": 1,
 		"block": 1,
-		"adjacency_effects": Vector2i(0, 1),
+		"adjacency_effects": Vector2i(0, 2),
 		"special_effects": {},
 		"card_type": CardType.BOARD
 	},
-	"battle_captain": {
-		"display_name": "Battle Captain",
-		"attack": 1,
-		"block": 1,
-		"adjacency_effects": Vector2i(1, 1),
-		"special_effects": {SpecialEffects.START_TURN: Vector2i(0, -1)},
+	"battle_commander": {
+		"display_name": "Battle Commander",
+		"texture": preload("res://textures/CardSprites/ComposedCards/BattleCommander.png"),
+		"attack": 2,
+		"block": 2,
+		"adjacency_effects": Vector2i(2, 1),
+		"special_effects": {},
 		"card_type": CardType.BOARD
 	},
-	"reckless_banner": {
-		"display_name": "Reckless Banner",
+	"reckless_mutt": {
+		"display_name": "Reckless Mutt",
+		"texture": preload("res://textures/CardSprites/ComposedCards/medieval-wolf.png"),
 		"attack": 3,
 		"block": 3,
-		"adjacency_effects": Vector2i(1, -1),
-		"special_effects": {},
+		"adjacency_effects": Vector2i(0, -1),
+		"special_effects": {SpecialEffects.START_TURN: Vector2i(1, -1)},
 		"card_type": CardType.BOARD
 	},
-	"sapping_totem": {
-		"display_name": "Sapping Totem",
+	"spell_warden": {
+		"display_name": "Spell Warden",
+		"texture": preload("res://textures/CardSprites/ComposedCards/SpellWarden.png"),
 		"attack": 0,
 		"block": 2,
 		"adjacency_effects": Vector2i(-1, 1),
-		"special_effects": {},
+		"special_effects": {SpecialEffects.BONUS: 1},
 		"card_type": CardType.BOARD
 	},
-	"doomed_champion": {
-		"display_name": "Doomed Champion",
+	"hammerer": {
+		"display_name": "Hammerer",
+		"texture": preload("res://textures/CardSprites/ComposedCards/Hammerer.png"),
 		"attack": 5,
 		"block": 4,
 		"adjacency_effects": Vector2i.ZERO,

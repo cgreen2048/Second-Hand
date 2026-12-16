@@ -1,15 +1,16 @@
 [gd_scene format=3 uid="uid://csr0j7chayw17"]
 
 [ext_resource type="Script" uid="uid://b5edulbs0uxjj" path="res://Scripts/card_3d.gd" id="1_card"]
-[ext_resource type="Texture2D" uid="uid://dmiqy51ulrydb" path="res://textures/Knight.png" id="2_brehn"]
 [ext_resource type="Texture2D" uid="uid://nbrt2524coco" path="res://Assets/UI/effect_falter.png" id="3_u5wvb"]
+[ext_resource type="Texture2D" uid="uid://bqr8nlrdv6rv" path="res://textures/CardSprites/CardBack.png" id="3_ye86y"]
 [ext_resource type="Texture2D" uid="uid://b03q3bkijbsaa" path="res://Assets/UI/effect_start_turn.png" id="4_u5wvb"]
 [ext_resource type="Texture2D" uid="uid://0kmv6qm1bqwt" path="res://Assets/UI/effect_deathtouch.png" id="5_mm04k"]
 [ext_resource type="Texture2D" uid="uid://cwinylr1lqsj" path="res://Assets/UI/effect_piercing.png" id="7_mm04k"]
 [ext_resource type="Texture2D" uid="uid://bdhvmntbvulv2" path="res://Assets/UI/effect_bonus.png" id="8_mm04k"]
 [ext_resource type="Texture2D" uid="uid://bwfmxw4sa44cm" path="res://Assets/UI/effect_adjacency.png" id="9_3b2om"]
-[ext_resource type="Texture2D" uid="uid://britsxt7g332b" path="res://textures/CardBack.png" id="9_mm04k"]
 [ext_resource type="Texture2D" uid="uid://cyn41vne441f1" path="res://Assets/UI/effect_retaliation.png" id="10_retaliation"]
+[ext_resource type="Texture2D" uid="uid://lvvo2g6tmur2" path="res://textures/CardSprites/CardDeath.png" id="11_ye86y"]
+[ext_resource type="Texture2D" uid="uid://ck5igi847b2kw" path="res://textures/CardSprites/ComposedCards/Knight.png" id="12_knight"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_card"]
 size = Vector3(0.39, 0.58, 0.005)
@@ -27,105 +28,317 @@ script = ExtResource("1_card")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1350146055]
 shape = SubResource("BoxShape3D_card")
 
-[node name="KnightCard" type="Sprite3D" parent="." unique_id=1133797660]
-transform = Transform3D(-1, 0, 0, 0, 0, -1, 0, -1, 0, 0, 0, -0.0026)
-axis = 1
+[node name="CardFront" type="Sprite3D" parent="." unique_id=1133797660]
+transform = Transform3D(0.053, 0, 0, 0, 0.057, 0, 0, 0, 0.01, 0, 0, 0.003)
 transparent = false
 double_sided = false
 texture_filter = 0
-texture = ExtResource("2_brehn")
+texture = ExtResource("12_knight")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2099436793]
+transform = Transform3D(1, 0, 0, 0, 1.011, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_rchc5")
+
+[node name="CardBack" type="Sprite3D" parent="." unique_id=1447956022]
+transform = Transform3D(-0.053, 0, -1.509958e-08, 0, 0.057, 0, 8.002777e-09, 0, -0.1, 0, 0, -0.003)
+transparent = false
+double_sided = false
+texture_filter = 0
+texture = ExtResource("3_ye86y")
+
+[node name="CardName" type="Label3D" parent="." unique_id=185184056]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22583972, 0.004)
+pixel_size = 0.001
+text = "Name"
 
 [node name="AttackValue" type="Label3D" parent="." unique_id=2013998056]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.12, -0.17, -0.003)
-pixel_size = 0.01
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.132, -0.224, 0.004)
+pixel_size = 0.001
 double_sided = false
 render_priority = 1
-modulate = Color(1, 0.49019608, 0.47058824, 1)
+modulate = Color(1, 0.60784316, 0.3882353, 1)
 text = "2"
-font_size = 16
-outline_size = 2
+font_size = 56
+outline_size = 0
 
 [node name="BlockValue" type="Label3D" parent="." unique_id=1296231262]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.12, -0.17, -0.003)
-pixel_size = 0.01
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.132, -0.224, 0.004)
+pixel_size = 0.001
 double_sided = false
 render_priority = 1
-modulate = Color(0.4117647, 0.8, 0.9411765, 1)
+modulate = Color(0.4745098, 0.92156863, 0.79607844, 1)
 text = "2"
-font_size = 16
-outline_size = 2
+font_size = 56
+outline_size = 0
 
 [node name="Faltered" type="Sprite3D" parent="." unique_id=572274882]
-transform = Transform3D(-0.5, 0, -8.742278e-08, 0, 0.5, 0, 4.371139e-08, 0, -1, -0.14, 0.22, -0.003)
+transform = Transform3D(0.297, 0, 0, 0, 0.297, 0, 0, 0, 0.54, -0.13654219, 0.23251328, 0.004)
 texture_filter = 0
 render_priority = 1
 texture = ExtResource("3_u5wvb")
 
 [node name="SpecialEffectsList" type="Node3D" parent="." unique_id=1069574639]
-transform = Transform3D(-1, 0, 0, 0, 0, -1, 0, -1, 0, 0.13, 0.22, -0.003)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11251378, -0.10562009, 0.004)
 
-[node name="StartTurn" type="Sprite3D" parent="SpecialEffectsList" unique_id=1975300861]
-transform = Transform3D(0.41666666, 0, 0, 0, 1, 0, 0, 0, 0.41666666, 0, 0, 0)
+[node name="StartTurn" type="Node3D" parent="SpecialEffectsList" unique_id=238218774]
 visible = false
-axis = 1
+
+[node name="StartTurnIcon" type="Sprite3D" parent="SpecialEffectsList/StartTurn" unique_id=1975300861]
+transform = Transform3D(0.176, 0, 0, 0, 0.176, 0, 0, 0, 1, -0.0046925545, 0, 0)
+double_sided = false
 texture_filter = 0
 render_priority = 1
 texture = ExtResource("4_u5wvb")
 
-[node name="Falter" type="Sprite3D" parent="SpecialEffectsList" unique_id=1651360515]
-transform = Transform3D(0.41666666, 0, 0, 0, 1, 0, 0, 0, 0.41666666, 0, 0, 0)
-visible = false
-axis = 1
-texture_filter = 0
+[node name="Label" type="Label3D" parent="SpecialEffectsList/StartTurn" unique_id=1389407956]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.026, 0, 0)
+pixel_size = 0.001
+double_sided = false
 render_priority = 1
-texture = ExtResource("3_u5wvb")
+modulate = Color(1, 0.70196, 0.2, 1)
+text = "Start Turn"
+font_size = 24
+outline_size = 0
+horizontal_alignment = 0
+text_direction = 1
 
-[node name="Retaliation" type="Sprite3D" parent="SpecialEffectsList" unique_id=155245732]
-transform = Transform3D(0.007974481, 0, 0, 0, 1, 0, 0, 0, 0.007974481, 0, 0, 0)
-visible = false
-axis = 1
-texture_filter = 0
+[node name="Prefix" type="Label3D" parent="SpecialEffectsList/StartTurn" unique_id=1869603992]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14310668, 0, 0)
+pixel_size = 0.001
+double_sided = false
 render_priority = 1
-texture = ExtResource("10_retaliation")
+text = ": "
+font_size = 24
+outline_size = 0
+horizontal_alignment = 0
+text_direction = 1
 
-[node name="Deathtouch" type="Sprite3D" parent="SpecialEffectsList" unique_id=916828499]
-transform = Transform3D(0.41666666, 0, 0, 0, 1, 0, 0, 0, 0.41666666, 0, 0, 0)
-visible = false
-axis = 1
-texture_filter = 0
+[node name="AttackModifier" type="Label3D" parent="SpecialEffectsList/StartTurn" unique_id=1033819775]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15107623, 0, 0)
+pixel_size = 0.001
+double_sided = false
 render_priority = 1
-texture = ExtResource("5_mm04k")
+modulate = Color(1, 0.60784316, 0.3882353, 1)
+text = "+1"
+font_size = 33
+outline_size = 0
+horizontal_alignment = 0
+text_direction = 1
 
-[node name="Piercing" type="Sprite3D" parent="SpecialEffectsList" unique_id=2477333]
-transform = Transform3D(0.007974481, 0, 0, 0, 1, 0, 0, 0, 0.007974481, 0, 0, 0)
-visible = false
-axis = 1
-texture_filter = 0
+[node name="Slash" type="Label3D" parent="SpecialEffectsList/StartTurn" unique_id=1700039813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18312953, 0, 0)
+pixel_size = 0.001
+double_sided = false
 render_priority = 1
-texture = ExtResource("7_mm04k")
+text = "/"
+font_size = 24
+outline_size = 0
+horizontal_alignment = 0
+text_direction = 1
 
-[node name="AdjacencyEffects" type="Sprite3D" parent="SpecialEffectsList" unique_id=251850589]
-transform = Transform3D(0.41666666, 0, 0, 0, 1, 0, 0, 0, 0.41666666, 0, 0, 0)
+[node name="BlockModifier" type="Label3D" parent="SpecialEffectsList/StartTurn" unique_id=794844378]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19112948, 0, 0)
+pixel_size = 0.001
+double_sided = false
+render_priority = 1
+modulate = Color(0.4745098, 0.92156863, 0.79607844, 1)
+text = "-1"
+font_size = 33
+outline_size = 0
+horizontal_alignment = 0
+text_direction = 1
+
+[node name="AdjacencyEffects" type="Node3D" parent="SpecialEffectsList" unique_id=1092917301]
 visible = false
-axis = 1
+
+[node name="Icon" type="Sprite3D" parent="SpecialEffectsList/AdjacencyEffects" unique_id=251850589]
+transform = Transform3D(0.176, 0, 0, 0, 0.176, 0, 0, 0, 1, -0.0046925545, 0, 0)
+double_sided = false
 texture_filter = 0
 render_priority = 1
 texture = ExtResource("9_3b2om")
 
-[node name="Bonus" type="Sprite3D" parent="SpecialEffectsList" unique_id=175692917]
-transform = Transform3D(0.41666666, 0, 0, 0, 1, 0, 0, 0, 0.41666666, 0, 0, 0)
+[node name="Label" type="Label3D" parent="SpecialEffectsList/AdjacencyEffects" unique_id=1366483489]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.026, 0, 0)
+pixel_size = 0.001
+double_sided = false
+render_priority = 1
+modulate = Color(0.95686, 0.94902, 0.92941, 1)
+text = "Adj. Cards"
+font_size = 24
+outline_size = 0
+horizontal_alignment = 0
+text_direction = 1
+
+[node name="Prefix" type="Label3D" parent="SpecialEffectsList/AdjacencyEffects" unique_id=1725311481]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13202284, 0, 0)
+pixel_size = 0.001
+double_sided = false
+render_priority = 1
+text = ": "
+font_size = 24
+outline_size = 0
+horizontal_alignment = 0
+text_direction = 1
+
+[node name="AttackModifier" type="Label3D" parent="SpecialEffectsList/AdjacencyEffects" unique_id=1260954334]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.141, 0, 0)
+pixel_size = 0.001
+double_sided = false
+render_priority = 1
+modulate = Color(1, 0.60784316, 0.3882353, 1)
+text = "+1"
+font_size = 33
+outline_size = 0
+horizontal_alignment = 0
+text_direction = 1
+
+[node name="Slash" type="Label3D" parent="SpecialEffectsList/AdjacencyEffects" unique_id=1223495845]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17406093, 0, 0)
+pixel_size = 0.001
+double_sided = false
+render_priority = 1
+text = "/"
+font_size = 24
+outline_size = 0
+horizontal_alignment = 0
+text_direction = 1
+
+[node name="BlockModifier" type="Label3D" parent="SpecialEffectsList/AdjacencyEffects" unique_id=1497765605]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1830686, 0, 0)
+pixel_size = 0.001
+double_sided = false
+render_priority = 1
+modulate = Color(0.4745098, 0.92156863, 0.79607844, 1)
+text = "-1"
+font_size = 33
+outline_size = 0
+horizontal_alignment = 0
+text_direction = 1
+
+[node name="Bonus" type="Node3D" parent="SpecialEffectsList" unique_id=619444776]
 visible = false
-axis = 1
+
+[node name="Icon" type="Sprite3D" parent="SpecialEffectsList/Bonus" unique_id=175692917]
+transform = Transform3D(0.176, 0, 0, 0, 0.176, 0, 0, 0, 1, -0.0046925545, 0, 0)
+double_sided = false
 texture_filter = 0
 render_priority = 1
 texture = ExtResource("8_mm04k")
 
-[node name="CardBack" type="Sprite3D" parent="." unique_id=1447956022]
-transform = Transform3D(0.03597786, 0, 0, 0, 0.039972432, 0, 0, 0, 1, 0, 0, 0.0026)
-transparent = false
+[node name="Label" type="Label3D" parent="SpecialEffectsList/Bonus" unique_id=1164421255]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.026, 0, 0)
+pixel_size = 0.001
+double_sided = false
+render_priority = 1
+modulate = Color(0.30588, 0.65882, 0.27843, 1)
+text = "Bonus"
+font_size = 24
+outline_size = 0
+horizontal_alignment = 0
+text_direction = 1
+
+[node name="Value" type="Label3D" parent="SpecialEffectsList/Bonus" unique_id=1920219306]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09003059, 0.002015233, 0)
+pixel_size = 0.001
+double_sided = false
+render_priority = 1
+text = ": +1"
+font_size = 33
+outline_size = 0
+horizontal_alignment = 0
+text_direction = 1
+
+[node name="Retaliation" type="Node3D" parent="SpecialEffectsList" unique_id=1210372142]
+visible = false
+
+[node name="Icon" type="Sprite3D" parent="SpecialEffectsList/Retaliation" unique_id=155245732]
+transform = Transform3D(0.0044, 0, 0, 0, 0.0044, 0, 0, 0, 1, -0.0046925545, 0, 0)
 double_sided = false
 texture_filter = 0
-texture = ExtResource("9_mm04k")
+render_priority = 1
+texture = ExtResource("10_retaliation")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2099436793]
-mesh = SubResource("BoxMesh_rchc5")
+[node name="Label" type="Label3D" parent="SpecialEffectsList/Retaliation" unique_id=1110560081]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.026, 0, 0)
+pixel_size = 0.001
+double_sided = false
+render_priority = 1
+modulate = Color(0.7451, 0.76863, 0.79216, 1)
+text = "Retaliation"
+font_size = 24
+outline_size = 0
+horizontal_alignment = 0
+text_direction = 1
+
+[node name="Deathtouch" type="Node3D" parent="SpecialEffectsList" unique_id=1906260044]
+visible = false
+
+[node name="Icon" type="Sprite3D" parent="SpecialEffectsList/Deathtouch" unique_id=916828499]
+transform = Transform3D(0.176, 0, 0, 0, 0.176, 0, 0, 0, 1, -0.0046925545, 0, 0)
+double_sided = false
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("5_mm04k")
+
+[node name="Label" type="Label3D" parent="SpecialEffectsList/Deathtouch" unique_id=501053030]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.026, 0, 0)
+pixel_size = 0.001
+double_sided = false
+render_priority = 1
+modulate = Color(0.49804, 0.00392, 0.99608, 1)
+text = "Deathtouch"
+font_size = 24
+outline_size = 0
+horizontal_alignment = 0
+text_direction = 1
+
+[node name="Piercing" type="Node3D" parent="SpecialEffectsList" unique_id=692138081]
+visible = false
+
+[node name="Icon" type="Sprite3D" parent="SpecialEffectsList/Piercing" unique_id=2477333]
+transform = Transform3D(0.0044, 0, 0, 0, 0.0044, 0, 0, 0, 1, -0.0046925545, 0, 0)
+double_sided = false
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("7_mm04k")
+
+[node name="Label" type="Label3D" parent="SpecialEffectsList/Piercing" unique_id=510973539]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.026, 0, 0)
+pixel_size = 0.001
+double_sided = false
+render_priority = 1
+modulate = Color(0.47059, 0.02353, 0.02353, 1)
+text = "Piercing"
+font_size = 24
+outline_size = 0
+horizontal_alignment = 0
+text_direction = 1
+
+[node name="Falter" type="Node3D" parent="SpecialEffectsList" unique_id=2010107614]
+visible = false
+
+[node name="Icon" type="Sprite3D" parent="SpecialEffectsList/Falter" unique_id=1651360515]
+transform = Transform3D(0.176, 0, 0, 0, 0.176, 0, 0, 0, 1, -0.0046925545, 0, 0)
+double_sided = false
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("3_u5wvb")
+
+[node name="Label" type="Label3D" parent="SpecialEffectsList/Falter" unique_id=128587463]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.026, 0, 0)
+pixel_size = 0.001
+double_sided = false
+render_priority = 1
+modulate = Color(1, 0.70196, 0.2, 1)
+text = "Falter"
+font_size = 24
+outline_size = 0
+horizontal_alignment = 0
+text_direction = 1
+
+[node name="CardDeath" type="Sprite3D" parent="." unique_id=217586932]
+transform = Transform3D(0.05, 0, 0, 0, 0.075, 0, 0, 0, 0.01, 0, 0, 0.006)
+visible = false
+render_priority = 2
+texture = ExtResource("11_ye86y")

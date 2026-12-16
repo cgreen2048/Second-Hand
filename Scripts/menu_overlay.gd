@@ -4,9 +4,9 @@ extends Control
 signal view_changed(view: Control)
 signal exited(menu: StringName)
 
-@onready var exit_button: TextureButton = $Exit
-@onready var back_button: TextureButton = $Back
-@onready var content: PanelContainer = $Content
+@onready var exit_button: TextureButton = $Frame/Exit
+@onready var back_button: TextureButton = $Frame/Back
+@onready var content: PanelContainer = $Frame/Content
 
 @export var menu_scenes: Dictionary[StringName, PackedScene] = {
 	&"game_menu": preload("res://Scenes/game_menu_view.tscn"),

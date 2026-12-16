@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://0kmv6qm1bqwt"
 path.s3tc="res://.godot/imported/effect_deathtouch.png-e39aa4bb0f85d0d32b3ba988721f77f3.s3tc.ctex"
+path.etc2="res://.godot/imported/effect_deathtouch.png-e39aa4bb0f85d0d32b3ba988721f77f3.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/UI/effect_deathtouch.png"
-dest_files=["res://.godot/imported/effect_deathtouch.png-e39aa4bb0f85d0d32b3ba988721f77f3.s3tc.ctex"]
+dest_files=["res://.godot/imported/effect_deathtouch.png-e39aa4bb0f85d0d32b3ba988721f77f3.s3tc.ctex", "res://.godot/imported/effect_deathtouch.png-e39aa4bb0f85d0d32b3ba988721f77f3.etc2.ctex"]
 
 [params]
 

@@ -98,6 +98,7 @@ func setup(id : String, owner : int):
 	
 	definition_id = id
 	display_name = definition["display_name"]
+	$KnightCard.texture = definition["texture"]
 	attack = definition["attack"]
 	block = definition["block"]
 	adjacency_effects = definition.get("adjacency_effects", Vector2i.ZERO)

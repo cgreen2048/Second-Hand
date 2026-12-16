@@ -27,8 +27,10 @@ theme_override_constants/separation = 16
 [node name="Prompt" type="RichTextLabel" parent="OverlayVBox" unique_id=468745847]
 custom_maximum_size = Vector2(400, -1)
 layout_mode = 2
+theme_override_font_sizes/normal_font_size = 24
+theme_override_font_sizes/bold_font_size = 24
 bbcode_enabled = true
-text = "This will cause your opponent to lose in [b][color=#FFB333]3 turns[/color][/b], but your health will drop to [b][color=#D65B5B]1 HP[/color][/b]. You must survive those [b][color=#FFB333]3 turns[/color][/b]. Proceed?"
+text = "This will cause your opponent to lose in [b][color=#FFB333]3 turns[/color][/b], but your time will drop to [b][color=#D65B5B]1 Hour[/color][/b]. You must survive those [b][color=#FFB333]3 turns[/color][/b]. Proceed?"
 fit_content = true
 scroll_active = false
 horizontal_alignment = 1
@@ -40,13 +42,15 @@ theme_override_constants/separation = 16
 alignment = 1
 
 [node name="Yes" type="Button" parent="OverlayVBox/Buttons" unique_id=396947219]
-mouse_default_cursor_shape = 2
 custom_minimum_size = Vector2(90, 0)
 layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 24
 text = "Yes"
 
 [node name="No" type="Button" parent="OverlayVBox/Buttons" unique_id=1213968176]
-mouse_default_cursor_shape = 2
 custom_minimum_size = Vector2(90, 0)
 layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 24
 text = "No"

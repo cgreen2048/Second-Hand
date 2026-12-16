@@ -3,16 +3,19 @@
 [ext_resource type="Script" uid="uid://bbwxy2qlcr0u6" path="res://Scripts/opponent_3d.gd" id="1_8o6l0"]
 [ext_resource type="PackedScene" path="res://Scenes/deck_3d.tscn" id="1_q28iw"]
 [ext_resource type="PackedScene" path="res://Scenes/discard_pile_3d.tscn" id="2_r1810"]
+[ext_resource type="Script" uid="uid://cwal1fc2qu6hj" path="res://Scripts/fsm_3d.gd" id="2_wyoeh"]
 [ext_resource type="PackedScene" uid="uid://cnmja38q2xrvx" path="res://Scenes/graveyard_3d.tscn" id="3_8o6l0"]
 [ext_resource type="Script" uid="uid://drppeia4q7me0" path="res://Scripts/hand_3d.gd" id="4_hand"]
 
 [node name="Opponent" type="Node3D" unique_id=1976693322]
 script = ExtResource("1_8o6l0")
 
+[node name="FSM" type="Node3D" parent="." unique_id=254629376]
+script = ExtResource("2_wyoeh")
+
 [node name="Hand" type="Node3D" parent="." unique_id=1177045376]
 script = ExtResource("4_hand")
 player_number = 2
-cards_face_down = true
 
 [node name="Deck" parent="." unique_id=235565978 instance=ExtResource("1_q28iw")]
 owner_player = 2

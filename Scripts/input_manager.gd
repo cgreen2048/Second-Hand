@@ -41,8 +41,8 @@ var board_cursor_shape := Input.CURSOR_ARROW
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	screen_size = get_viewport_rect().size
-	Input.set_custom_mouse_cursor(preload("res://textures/cursor_grab_open.png"), Input.CURSOR_DRAG, Vector2(16, 17))
-	Input.set_custom_mouse_cursor(preload("res://textures/cursor_grab_closed.png"), Input.CURSOR_CAN_DROP, Vector2(16, 17))
+	Input.set_custom_mouse_cursor(preload("res://Textures/Cursors/cursor_grab_open.png"), Input.CURSOR_DRAG, Vector2(16, 17))
+	Input.set_custom_mouse_cursor(preload("res://Textures/Cursors/cursor_grab_closed.png"), Input.CURSOR_CAN_DROP, Vector2(16, 17))
 
 
 func _input(event):

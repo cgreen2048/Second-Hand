@@ -1,33 +1,33 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://ccd0a4jgwwjag"]
 
-[ext_resource type="Script" path="res://Scripts/board_3d.gd" id="1_script"]
-[ext_resource type="PackedScene" path="res://Scenes/card_slot_3d.tscn" id="2_slot"]
+[ext_resource type="Script" uid="uid://c3ljq2e1ptiek" path="res://Scripts/board_3d.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://2nesockg3ilr" path="res://Scenes/card_slot_3d.tscn" id="2_slot"]
 
-[node name="Board" type="Node3D" node_paths=PackedStringArray("p1_card_slots", "p2_card_slots")]
+[node name="Board" type="Node3D" unique_id=1943029033 node_paths=PackedStringArray("p1_card_slots", "p2_card_slots")]
 script = ExtResource("1_script")
 p1_card_slots = [NodePath("CardSlot11"), NodePath("CardSlot12"), NodePath("CardSlot13"), NodePath("CardSlot14")]
 p2_card_slots = [NodePath("CardSlot21"), NodePath("CardSlot22"), NodePath("CardSlot23"), NodePath("CardSlot24")]
 
-[node name="CardSlot11" parent="." instance=ExtResource("2_slot")]
-position = Vector3(-0.9, 0, 0.4)
+[node name="CardSlot11" parent="." unique_id=929240701 instance=ExtResource("2_slot")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.9, 0, 0.4)
 
-[node name="CardSlot12" parent="." instance=ExtResource("2_slot")]
-position = Vector3(-0.3, 0, 0.4)
+[node name="CardSlot12" parent="." unique_id=1653360356 instance=ExtResource("2_slot")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.3, 0, 0.4)
 
-[node name="CardSlot13" parent="." instance=ExtResource("2_slot")]
-position = Vector3(0.3, 0, 0.4)
+[node name="CardSlot13" parent="." unique_id=663707249 instance=ExtResource("2_slot")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.3, 0, 0.4)
 
-[node name="CardSlot14" parent="." instance=ExtResource("2_slot")]
-position = Vector3(0.9, 0, 0.4)
+[node name="CardSlot14" parent="." unique_id=1863812434 instance=ExtResource("2_slot")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.9, 0, 0.4)
 
-[node name="CardSlot21" parent="." instance=ExtResource("2_slot")]
-position = Vector3(-0.9, 0, -0.4)
+[node name="CardSlot21" parent="." unique_id=414917171 instance=ExtResource("2_slot")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.9, 0, -0.4)
 
-[node name="CardSlot22" parent="." instance=ExtResource("2_slot")]
-position = Vector3(-0.3, 0, -0.4)
+[node name="CardSlot22" parent="." unique_id=1626873509 instance=ExtResource("2_slot")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.3, 0, -0.4)
 
-[node name="CardSlot23" parent="." instance=ExtResource("2_slot")]
-position = Vector3(0.3, 0, -0.4)
+[node name="CardSlot23" parent="." unique_id=2066338038 instance=ExtResource("2_slot")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.3, 0, -0.4)
 
-[node name="CardSlot24" parent="." instance=ExtResource("2_slot")]
-position = Vector3(0.9, 0, -0.4)
+[node name="CardSlot24" parent="." unique_id=921161779 instance=ExtResource("2_slot")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.9, 0, -0.4)

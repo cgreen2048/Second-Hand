@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bdhvmntbvulv2"
 path.s3tc="res://.godot/imported/effect_bonus.png-ff913d8b58fd8800e5fd1f9d569a363e.s3tc.ctex"
+path.etc2="res://.godot/imported/effect_bonus.png-ff913d8b58fd8800e5fd1f9d569a363e.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/UI/effect_bonus.png"
-dest_files=["res://.godot/imported/effect_bonus.png-ff913d8b58fd8800e5fd1f9d569a363e.s3tc.ctex"]
+dest_files=["res://.godot/imported/effect_bonus.png-ff913d8b58fd8800e5fd1f9d569a363e.s3tc.ctex", "res://.godot/imported/effect_bonus.png-ff913d8b58fd8800e5fd1f9d569a363e.etc2.ctex"]
 
 [params]
 

@@ -1,0 +1,59 @@
+[gd_scene format=4 uid="uid://d3cfj7qruqvse"]
+
+[ext_resource type="Texture2D" uid="uid://dy6lmf8dgkgr3" path="res://models/small_antique_table_asset_12.png" id="1_t6780"]
+[ext_resource type="Texture2D" uid="uid://cx3jgaiqt5jup" path="res://models/small_antique_table_asset_13.png" id="2_w44vs"]
+[ext_resource type="Texture2D" uid="uid://cy6dnc3bqd0bj" path="res://models/small_antique_table_asset_14.png" id="3_qofqo"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_riuxd"]
+resource_name = "Pagee"
+transparency = 4
+cull_mode = 2
+albedo_texture = ExtResource("1_t6780")
+metallic = 1.0
+metallic_texture = ExtResource("2_w44vs")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_w44vs")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_qofqo")
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_uj33r"]
+_surfaces = [{
+"aabb": AABB(-17.271877, -24.642645, -1.3248847, 34.937073, 49.508675, 3.7167711),
+"format": 34896613377,
+"index_count": 54,
+"index_data": PackedByteArray("AAACAAwAAAABAAIABwAAAAwADQAMAAIADQACAAMABAANAAMABAADAAUABgANAAQABgAOAA0ADgAMAA0ACQAOAAYACQAIAA4ADgAPAAwACAAPAA4ABwAMAA8ACAAKAA8ACwAHAA8ACwAPAAoA"),
+"lods": [2.4645574, PackedByteArray("AAABAAIAAwAAAAIABAADAAUABgADAAQABgAAAAMABgAHAAAACAAHAAYACQAIAAYACAAKAAcACwAHAAoA")],
+"name": "Pagee",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 16,
+"vertex_data": PackedByteArray("2wnvrsN7AAD9DsX+0BYAAK9F//+6zwAATLnb+2kaAADd+p+q3FMAAP//dfotQAAAAfE0SIarAAAAAIRMAAAAABOrZgH92QAAxvEAADZVAAB3N4kF//8AAMQATwSMigAAjkAosJTiAAAqtAWsMnEAAE+qmknWcgAAsja9TUMaAAA=")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_g31l5"]
+resource_name = "Sketchfab_Scene_page_low_Pagee_0"
+_surfaces = [{
+"aabb": AABB(-17.271877, -24.642645, -1.3248847, 34.937073, 49.508675, 3.7167711),
+"attribute_data": PackedByteArray("MAOxtjADSP0XJkj9lW5I/fmasbb5mkj9+ZpGXzADRl+Vbtge+ZrYHhcm2B4wA9geFyaxtpVusbaVbkZfFyZGXw=="),
+"format": 34896613399,
+"index_count": 54,
+"index_data": PackedByteArray("AAACAAwAAAABAAIABwAAAAwADQAMAAIADQACAAMABAANAAMABAADAAUABgANAAQABgAOAA0ADgAMAA0ACQAOAAYACQAIAA4ADgAPAAwACAAPAA4ABwAMAA8ACAAKAA8ACwAHAA8ACwAPAAoA"),
+"lods": [2.4645574, PackedByteArray("AAABAAIAAwAAAAIABAADAAUABgADAAQABgAAAAMABgAHAAAACAAHAAYACQAIAAYACAAKAAcACwAHAAoA")],
+"material": SubResource("StandardMaterial3D_riuxd"),
+"name": "Pagee",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 16,
+"vertex_data": PackedByteArray("2wnvrsN7HYj9DsX+0BaHi69F//+6z4CDTLnb+2kakYPd+p+q3FMhgv//dfotQGeCAfE0SIarroEAAIRMAADUhROrZgH92QyExvEAADZVn4J3N4kF///7h8QATwSMip2JjkAosJTiuIIqtAWsMnEQgk+qmknWcjSCsja9TUMaRYOoYT3zaJ4/56K1zr6pqcJHLsKdkyjKbYgsqVNeDK6E5F7MNG5ujccyb9J3pPrLxLoZZ8bZ4pX7UTm4o3V9qErL")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_uj33r")
+
+[node name="page_low" type="Node3D" unique_id=1342870407]
+transform = Transform3D(0.2010909, 0, 0, 0, 3.5957857e-08, 0.2010909, 0, -0.2010909, 3.5957857e-08, 0, 0, 0)
+
+[node name="page_low_Pagee_0" type="MeshInstance3D" parent="." unique_id=1691102738]
+mesh = SubResource("ArrayMesh_g31l5")

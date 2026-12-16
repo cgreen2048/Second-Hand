@@ -1,14 +1,18 @@
 class_name CardSlot3D
-extends Area3D
+extends InteractiveElement3D
 
 @onready var attacking_marker : Sprite3D = $AttackingMarker
 @onready var blocking_marker : Sprite3D = $BlockingMarker
 @onready var time_action_marker : Sprite3D = $TimeActionMarker
-@onready var time_stopped_marker : Sprite3D = $TimeStopped
-@onready var time_stopped_label : Label3D = $TimeStoppedLabel
-@onready var rewind_label: Label3D = $RewindLabel
+@onready var time_stopped_marker: Sprite3D = $TimeStoppedMarker
+@onready var time_stopped_label: Label3D = $TimeStoppedMarker/TimeStoppedLabel
+@onready var time_rewind_marker: Sprite3D = $TimeRewindMarker
+@onready var time_rewind_label: Label3D = $TimeRewindMarker/TimeRewindLabel
+@onready var time_flash: MeshInstance3D = $TimeActionFlash
+@onready var time_flash_material = time_flash.material_override as StandardMaterial3D
 
-var card_in_slot : Card = null
+var time_flash_tween: Tween
+var card_in_slot : Card3D = null
 var index : int
 var rewind_actions_remaining: int = 0
 var state_before_rewind: Dictionary = {}
@@ -24,14 +28,22 @@ func _ready() -> void:
 	refresh_rewind_display()
 
 func refresh_rewind_display(history_preview: bool = false) -> void:
-	if history_preview:
-		rewind_label.visible = rewind_actions_remaining >= 0
-		rewind_label.text = "Rewinding"
-		rewind_label.position.z = 0.0
-	else:
-		rewind_label.visible = rewind_actions_remaining > 0
-		rewind_label.text = "Rewind: %d" % rewind_actions_remaining
-		rewind_label.position.z = -0.4
+	time_rewind_marker.visible = rewind_actions_remaining > 0 or (history_preview and rewind_actions_remaining == 0)
+	time_rewind_label.text = str(rewind_actions_remaining)
+	update_status_marker_positions()
+
+func flash_time_effect(tint: Color, duration: float = 0.5) -> void:
+	if time_flash_tween:
+		time_flash_tween.kill()
+
+	time_flash.material_override = time_flash_material
+	time_flash_material.albedo_color = tint
+	time_flash.show()
+
+	time_flash_tween = create_tween()
+	time_flash_tween.tween_property(time_flash_material, "albedo_color:a", 0.0, duration)
+	time_flash_tween.tween_callback(time_flash.hide)
+
 
 func capture_state() -> Dictionary:
 	return {
@@ -43,10 +55,14 @@ func capture_state() -> Dictionary:
 	}
 
 func refresh_time_stop_display() -> void:
-	var is_time_stopped := time_stopped > 0
-	time_stopped_marker.visible = is_time_stopped
-	time_stopped_label.visible = is_time_stopped
+	time_stopped_marker.visible = time_stopped > 0
 	time_stopped_label.text = str(time_stopped)
+	update_status_marker_positions()
+
+func update_status_marker_positions() -> void:
+	var separation := 0.145 if time_stopped_marker.visible and time_rewind_marker.visible else 0.0
+	time_stopped_marker.position.y = separation
+	time_rewind_marker.position.y = -separation
 
 func set_blocking_marker(enabled: bool) -> void:
 	blocking_marker.visible = enabled

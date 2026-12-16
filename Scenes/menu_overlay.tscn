@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cvmwcfd3sst2g"]
 
 [ext_resource type="Script" uid="uid://cowwe8yybtgm0" path="res://Scripts/menu_overlay.gd" id="1_0jeku"]
-[ext_resource type="PackedScene" path="res://Scenes/button_background.tscn" id="2_button_background"]
+[ext_resource type="Texture2D" uid="uid://147odyidqm0r" path="res://Textures/PlankFlooring/textures/plank_flooring_04_diff_4k.jpg" id="2_hw53h"]
 [ext_resource type="Texture2D" uid="uid://dtccb2oc3vvvh" path="res://Assets/UI/close_menu_background.png" id="7_sq6xk"]
 [ext_resource type="Texture2D" uid="uid://b3lisxop1m863" path="res://Assets/UI/close_menu_pressed.png" id="8_f8po0"]
 [ext_resource type="Texture2D" uid="uid://2nygaxyunr5o" path="res://Assets/UI/close_menu_hover.png" id="9_garwo"]
@@ -9,15 +9,8 @@
 [ext_resource type="Texture2D" uid="uid://de52v8c7j2b87" path="res://Assets/UI/back_menu_pressed.png" id="11_0fxqj"]
 [ext_resource type="Texture2D" uid="uid://b2yug2isthhye" path="res://Assets/UI/back_menu_hover.png" id="12_xwj4n"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h4g8a"]
-bg_color = Color(0.22, 0.22, 0.22, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0, 0, 0, 1)
-
 [node name="MenuOverlay" type="Control" unique_id=1499543413]
+process_mode = 3
 z_index = 8
 layout_mode = 3
 anchors_preset = 15
@@ -28,55 +21,71 @@ grow_vertical = 2
 script = ExtResource("1_0jeku")
 
 [node name="DimBackground" type="ColorRect" parent="." unique_id=1644610105]
-custom_minimum_size = Vector2(40, 0)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.16136119, 0.16136119, 0.16136119, 0.5411765)
+color = Color(0.13725491, 0.0627451, 0.015686275, 0.20392157)
 
-[node name="Content" type="PanelContainer" parent="." unique_id=925389308]
-custom_minimum_size = Vector2(480, 360)
-custom_maximum_size = Vector2(480, 360)
-layout_mode = 0
-offset_left = 80.0
-offset_top = 60.0
-offset_right = 560.0
-offset_bottom = 420.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_h4g8a")
+[node name="Frame" type="Control" parent="." unique_id=1880833306]
+layout_mode = 1
+anchor_left = 0.15
+anchor_top = 0.12
+anchor_right = 0.85
+anchor_bottom = 0.88
+mouse_filter = 2
 
-[node name="Exit" type="TextureButton" parent="." unique_id=1236023513]
+[node name="WoodBackground" type="TextureRect" parent="Frame" unique_id=549241607]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_hw53h")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Content" type="PanelContainer" parent="Frame" unique_id=925389308]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 0.40000153
+offset_bottom = -3.0517578e-05
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Exit" type="TextureButton" parent="Frame" unique_id=1236023513]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 0
 mouse_default_cursor_shape = 2
-custom_minimum_size = Vector2(40, 40)
-custom_maximum_size = Vector2(40, 40)
-layout_mode = 0
-offset_left = 540.0
-offset_top = 45.0
-offset_right = 580.0
-offset_bottom = 85.0
 texture_normal = ExtResource("7_sq6xk")
 texture_pressed = ExtResource("8_f8po0")
 texture_hover = ExtResource("9_garwo")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="ButtonBackground" parent="Exit" unique_id=1219873165 instance=ExtResource("2_button_background")]
-
-[node name="Back" type="TextureButton" parent="." unique_id=1034967760]
+[node name="Back" type="TextureButton" parent="Frame" unique_id=1034967760]
+layout_mode = 1
+anchors_preset = -1
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
 mouse_default_cursor_shape = 2
-custom_minimum_size = Vector2(40, 40)
-custom_maximum_size = Vector2(40, 40)
-layout_mode = 0
-offset_left = 60.0
-offset_top = 45.0
-offset_right = 100.0
-offset_bottom = 85.0
 texture_normal = ExtResource("10_g2oto")
 texture_pressed = ExtResource("11_0fxqj")
 texture_hover = ExtResource("12_xwj4n")
 ignore_texture_size = true
 stretch_mode = 5
-
-[node name="ButtonBackground" parent="Back" unique_id=286088744 instance=ExtResource("2_button_background")]

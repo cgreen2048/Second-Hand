@@ -1,35 +1,34 @@
 [gd_scene format=3 uid="uid://ck8knqxpm4rgi"]
 
 [ext_resource type="Script" uid="uid://hg7m0geg0osa" path="res://Scripts/card.gd" id="1_wf8id"]
-[ext_resource type="Texture2D" uid="uid://dmiqy51ulrydb" path="res://textures/Knight.png" id="2_brehn"]
+[ext_resource type="Texture2D" uid="uid://ck5igi847b2kw" path="res://textures/CardSprites/ComposedCards/Knight.png" id="2_brehn"]
 [ext_resource type="Texture2D" uid="uid://nbrt2524coco" path="res://Assets/UI/effect_falter.png" id="3_u5wvb"]
 [ext_resource type="Texture2D" uid="uid://b03q3bkijbsaa" path="res://Assets/UI/effect_start_turn.png" id="4_u5wvb"]
 [ext_resource type="Texture2D" uid="uid://0kmv6qm1bqwt" path="res://Assets/UI/effect_deathtouch.png" id="5_mm04k"]
 [ext_resource type="Texture2D" uid="uid://cwinylr1lqsj" path="res://Assets/UI/effect_piercing.png" id="7_mm04k"]
 [ext_resource type="Texture2D" uid="uid://bdhvmntbvulv2" path="res://Assets/UI/effect_bonus.png" id="8_mm04k"]
 [ext_resource type="Texture2D" uid="uid://bwfmxw4sa44cm" path="res://Assets/UI/effect_adjacency.png" id="9_3b2om"]
-[ext_resource type="Texture2D" uid="uid://britsxt7g332b" path="res://textures/CardBack.png" id="9_mm04k"]
+[ext_resource type="Texture2D" uid="uid://bqr8nlrdv6rv" path="res://textures/CardSprites/CardBack.png" id="9_mm04k"]
+[ext_resource type="Texture2D" uid="uid://cyn41vne441f1" path="res://Assets/UI/effect_retaliation.png" id="10_retaliation"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h4g8a"]
 size = Vector2(39, 58)
 
 [sub_resource type="LabelSettings" id="LabelSettings_wf8id"]
-font_color = Color(1, 0.49019608, 0.47058824, 1)
+font_color = Color(1.00000000, 0.60784314, 0.38823529, 1)
 outline_size = 2
 outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_brehn"]
-font_color = Color(0.4117647, 0.8, 0.9411765, 1)
+font_color = Color(0.47450980, 0.92156863, 0.79607843, 1)
 outline_size = 2
 outline_color = Color(0, 0, 0, 1)
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_yvxpl"]
-load_path = "res://.godot/imported/effect_retaliation.png-e1f78eb6d156004600ae8405f29e8284.ctex"
 
 [node name="Card" type="Area2D" unique_id=1308198920]
 script = ExtResource("1_wf8id")
 
 [node name="KnightCard" type="Sprite2D" parent="." unique_id=864433038]
+scale = Vector2(0.05298913, 0.056640625)
 texture = ExtResource("2_brehn")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=480967773]
@@ -75,10 +74,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 8.0
-offset_top = -28.0
-offset_right = 20.0
-offset_bottom = -16.0
+offset_left = 7.5
+offset_top = -28.5
+offset_right = 20.5
+offset_bottom = -15.5
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_u5wvb")
@@ -94,7 +93,7 @@ theme_override_constants/separation = 0
 
 [node name="StartTurn" type="TextureRect" parent="SpecialEffectsList" unique_id=146600697]
 visible = false
-custom_minimum_size = Vector2(10, 10)
+custom_minimum_size = Vector2(11, 11)
 layout_mode = 2
 texture = ExtResource("4_u5wvb")
 expand_mode = 1
@@ -102,7 +101,7 @@ stretch_mode = 5
 
 [node name="Falter" type="TextureRect" parent="SpecialEffectsList" unique_id=407052916]
 visible = false
-custom_minimum_size = Vector2(10, 10)
+custom_minimum_size = Vector2(11, 11)
 layout_mode = 2
 texture = ExtResource("3_u5wvb")
 expand_mode = 1
@@ -110,15 +109,15 @@ stretch_mode = 5
 
 [node name="Retaliation" type="TextureRect" parent="SpecialEffectsList" unique_id=541644477]
 visible = false
-custom_minimum_size = Vector2(10, 10)
+custom_minimum_size = Vector2(11, 11)
 layout_mode = 2
-texture = SubResource("CompressedTexture2D_yvxpl")
+texture = ExtResource("10_retaliation")
 expand_mode = 1
 stretch_mode = 5
 
 [node name="Deathtouch" type="TextureRect" parent="SpecialEffectsList" unique_id=2063616489]
 visible = false
-custom_minimum_size = Vector2(10, 10)
+custom_minimum_size = Vector2(11, 11)
 layout_mode = 2
 texture = ExtResource("5_mm04k")
 expand_mode = 1
@@ -126,7 +125,7 @@ stretch_mode = 5
 
 [node name="Piercing" type="TextureRect" parent="SpecialEffectsList" unique_id=1335095581]
 visible = false
-custom_minimum_size = Vector2(10, 10)
+custom_minimum_size = Vector2(11, 11)
 layout_mode = 2
 texture = ExtResource("7_mm04k")
 expand_mode = 1
@@ -134,7 +133,7 @@ stretch_mode = 5
 
 [node name="AdjacencyEffects" type="TextureRect" parent="SpecialEffectsList" unique_id=223837826]
 visible = false
-custom_minimum_size = Vector2(10, 10)
+custom_minimum_size = Vector2(11, 11)
 layout_mode = 2
 texture = ExtResource("9_3b2om")
 expand_mode = 1
@@ -142,7 +141,7 @@ stretch_mode = 5
 
 [node name="Bonus" type="TextureRect" parent="SpecialEffectsList" unique_id=1800022798]
 visible = false
-custom_minimum_size = Vector2(10, 10)
+custom_minimum_size = Vector2(11, 11)
 layout_mode = 2
 texture = ExtResource("8_mm04k")
 expand_mode = 1

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cyn41vne441f1"
 path.s3tc="res://.godot/imported/effect_retaliation.png-e1f78eb6d156004600ae8405f29e8284.s3tc.ctex"
+path.etc2="res://.godot/imported/effect_retaliation.png-e1f78eb6d156004600ae8405f29e8284.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/UI/effect_retaliation.png"
-dest_files=["res://.godot/imported/effect_retaliation.png-e1f78eb6d156004600ae8405f29e8284.s3tc.ctex"]
+dest_files=["res://.godot/imported/effect_retaliation.png-e1f78eb6d156004600ae8405f29e8284.s3tc.ctex", "res://.godot/imported/effect_retaliation.png-e1f78eb6d156004600ae8405f29e8284.etc2.ctex"]
 
 [params]
 

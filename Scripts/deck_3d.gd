@@ -46,13 +46,25 @@ func generate_random_card_deck() -> void:
 		var tilt := deg_to_rad(float(randi_range(-1, 1)))
 		var card := CARD_SCENE.instantiate() as Card3D
 		card.setup(definition_id, owner_player)
-		card.rotation = Vector3(-PI / 2.0, tilt, 0.0)
+		card.rotation = Vector3(Card3D.FACE_DOWN_PITCH, tilt, 0.0)
 		card.position.y = height
 		card.set_collision_layer_value(1, false)
 		card.input_ray_pickable = false
 		add_child(card)
 		deck.append(card)
 		height += LAYER_CLEARANCE
+	_update_pick_shape()
+
+
+func refill_from_discard(discard_pile: CardPile3D) -> void:
+	deck.assign(discard_pile.cards)
+	discard_pile.cards.clear()
+	discard_pile._update_pick_shape()
+	deck.shuffle()
+	for index in range(deck.size()):
+		var card := deck[index]
+		card.reparent(self, false)
+		card.position = Vector3.UP * ((index + 0.5) * LAYER_CLEARANCE)
 	_update_pick_shape()
 
 
@@ -76,16 +88,6 @@ func _update_pick_shape() -> void:
 	var box := pick_shape.shape as BoxShape3D
 	box.size.y = height
 	pick_shape.position.y = height * 0.5
-
-
-func _input_event(
-	_camera: Camera3D,
-	event: InputEvent,
-	_event_position: Vector3,
-	_normal: Vector3,
-	_shape_idx: int
-) -> void:
-	handle_interaction(event)
 
 
 func handle_interaction(event: InputEvent) -> void:

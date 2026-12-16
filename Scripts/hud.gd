@@ -3,38 +3,38 @@ extends CanvasLayer
 
 @export var input_manager : InputManager
 
-@onready var player_hp: Label = $Control/PlayerHP
-@onready var opponent_hp: Label = $Control/OpponentHP
-@onready var player_turn: Label = $Control/PlayerTurn
-@onready var actions_remaining: Label = $Control/ActionsRemaining
-@onready var player_turn_ui: HBoxContainer = $Control/PlayerTurnUIHBox
-@onready var defending_ui: HBoxContainer = $Control/DefendingUIHBox
-@onready var piercing_damage_label: RichTextLabel = $Control/PiercingDamage
+@onready var player_hp: Label = $Control/MainHUD/PlayerHP/PlayerHPLabel
+@onready var opponent_hp: Label = $Control/MainHUD/OpponentHP/OpponentHPLabel
+@onready var player_turn: Label = $Control/MainHUD/PlayerTurn
+@onready var actions_remaining: Label = $Control/MainHUD/ActionsRemaining
+@onready var player_turn_ui: HBoxContainer = $Control/MainHUD/PlayerTurnUIHBox
+@onready var defending_ui: HBoxContainer = $Control/MainHUD/DefendingUIHBox
+@onready var piercing_damage_label: RichTextLabel = $Control/MainHUD/PiercingDamage
 
-@onready var attack_button: Button = $Control/PlayerTurnUIHBox/AttackButton
-@onready var time_action_button: Button = $Control/PlayerTurnUIHBox/TimeActionButton
+@onready var attack_button: Button = $Control/MainHUD/PlayerTurnUIHBox/AttackButton
+@onready var time_action_button: Button = $Control/MainHUD/PlayerTurnUIHBox/TimeActionButton
 @onready var time_clock_containers: Dictionary = {
-	Definitions.PLAYER_ONE: $Control/PlayerTimeClocls,
-	Definitions.PLAYER_TWO: $Control/OpponentTimeClocks
+	Definitions.PLAYER_ONE: $Control/MainHUD/PlayerTimeClocls,
+	Definitions.PLAYER_TWO: $Control/MainHUD/OpponentTimeClocks
 }
 
-@onready var end_turn_button: Button = $Control/PlayerTurnUIHBox/EndTurnButton
-@onready var cancel_button: Button = $Control/CancelActionUIHbox/CancelButton
-@onready var no_block_button: Button = $Control/DefendingUIHBox/NoBlockButton
-@onready var discard_ui: VBoxContainer = $Control/DiscardUI
-@onready var discard_prompt: Label = $Control/DiscardUI/DiscardPrompt
-@onready var discard_button: Button = $Control/DiscardUI/DiscardButton
+@onready var end_turn_button: Button = $Control/MainHUD/PlayerTurnUIHBox/EndTurnButton
+@onready var cancel_button: Button = $Control/MainHUD/CancelActionUIHbox/CancelButton
+@onready var no_block_button: Button = $Control/MainHUD/DefendingUIHBox/NoBlockButton
+@onready var discard_ui: VBoxContainer = $Control/MainHUD/DiscardUI
+@onready var discard_prompt: Label = $Control/MainHUD/DiscardUI/DiscardPrompt
+@onready var discard_button: Button = $Control/MainHUD/DiscardUI/DiscardButton
 
 
-@onready var menu_button: TextureButton = $Control/OpenMenu
-@onready var menu_overlay: MenuOverlay = $Control/MenuOverlay
+@onready var menu_button: TextureButton = $Control/MainHUD/OpenMenu
+@onready var menu_overlay: MenuOverlay = $Control/MainHUD/MenuOverlay
 
-@onready var card_tooltip: PanelContainer = $Control/CardTooltip
-@onready var tooltip_name: Label = $Control/CardTooltip/VBoxContainer/CardName
-@onready var tooltip_description: RichTextLabel = $Control/CardTooltip/VBoxContainer/CardDescription
+@onready var card_tooltip: PanelContainer = $Control/MainHUD/CardTooltip
+@onready var tooltip_name: Label = $Control/MainHUD/CardTooltip/VBoxContainer/CardName
+@onready var tooltip_description: RichTextLabel = $Control/MainHUD/CardTooltip/VBoxContainer/CardDescription
 
-@onready var attacker_status : Label = $Control/AttackerStatus
-@onready var defender_status : Label = $Control/DefenderStatus
+@onready var attacker_status : Label = $Control/MainHUD/AttackerStatus
+@onready var defender_status : Label = $Control/MainHUD/DefenderStatus
 
 
 enum TimeAction {
@@ -180,11 +180,11 @@ func create_time_action_clock(action_type: TimeAction, player_number: int, turns
 	var tooltip_format: String
 	match action_type:
 		TimeAction.TEMPORAL_COLLAPSE:
-			clock.texture = preload("res://textures/ClockTemporalCollapse.png")
+			clock.texture = preload("res://textures/GameplayTextures/ClockTemporalCollapse.png")
 			tooltip_format = "Temporal Collapse: %d turns until time collapses on Player " + str(player_number)
 		TimeAction.BORROWED_TIME:
-			clock.texture = preload("res://textures/ClockBorrowedTime.png")
-			tooltip_format = "[color=#FFB333]Borrowed Time[/color]: %d turns until Player " + str(player_number) + " loses one action"
+			clock.texture = preload("res://textures/GameplayTextures/ClockBorrowedTime.png")
+			tooltip_format = "Borrowed Time: %d turns until Player " + str(player_number) + " loses one action"
 	clock.get_node("Turns").text = str(turns)
 	clock.set_meta("tooltip_format", tooltip_format)
 	clock.tooltip_text = tooltip_format % turns
@@ -212,13 +212,13 @@ func close_time_action_overlay() -> void:
 
 func set_piercing_damage(damage: float, show_label: bool) -> void:
 	var damage_text: String = str(roundi(damage)) if is_equal_approx(damage, roundf(damage)) else String.num(damage, 2)
-	damage_text = "[color=#FF7D78]" + damage_text
+	damage_text = "[color=#FF9B63]" + damage_text
 	piercing_damage_label.text = damage_text + " piercing damage[/color] remaining"
 	piercing_damage_label.visible = show_label
 
 
 func show_discard_controls(cards_remaining: int) -> void:
-	discard_prompt.text = "Select a hand card. Discard %d more." % cards_remaining
+	discard_prompt.text = "Discard %d more cards" % cards_remaining
 	discard_button.disabled = true
 	discard_ui.visible = true
 
@@ -236,11 +236,11 @@ func show_card_tooltip(card: Card) -> void:
 	tooltip_card = card
 
 	tooltip_name.text = card.display_name
-	var description := "[color=#FF7D78]Attack: %d[/color]\n[color=#69CCF0]Block: %d[/color]\n" % [card.attack, card.block]
+	var description := "[color=#FF9B63]Attack: %d[/color]\n[color=#79EBCB]Block: %d[/color]\n" % [card.attack, card.block]
 	const WHILE_ON_BOARD_HEADING := "While on [b][color=#BD9B83]Board[/color][/b]:"
 	var while_on_board_description := WHILE_ON_BOARD_HEADING
 	if card.adjacency_effects != Vector2i.ZERO:
-		while_on_board_description += "\n\t %s: [color=#FF7D78]%+d[/color]/[color=#69CCF0]%+d[/color]" % [Definitions.ADJACENCY_EFFECT_LABEL, card.adjacency_effects.x, card.adjacency_effects.y]
+		while_on_board_description += "\n\t %s: [color=#FF9B63]%+d[/color]/[color=#79EBCB]%+d[/color]" % [Definitions.ADJACENCY_EFFECT_LABEL, card.adjacency_effects.x, card.adjacency_effects.y]
 	var effect_names: Array[String] = []
 	for effect in Definitions.SpecialEffects.values():
 		if effect not in card.special_effects:
@@ -248,7 +248,7 @@ func show_card_tooltip(card: Card) -> void:
 		if effect == Definitions.SpecialEffects.START_TURN:
 			var stat_change: Vector2i = card.special_effects[effect]
 			var turn_label := Definitions.format_effect(effect, "At start of turn")
-			effect_names.append("%s, [color=#FF7D78]%+d[/color]/[color=#69CCF0]%+d[/color]" % [turn_label, stat_change.x, stat_change.y])
+			effect_names.append("%s, [color=#FF9B63]%+d[/color]/[color=#79EBCB]%+d[/color]" % [turn_label, stat_change.x, stat_change.y])
 			continue
 		if effect == Definitions.SpecialEffects.BONUS:
 			var num_bonus_actions = card.special_effects[effect]
@@ -298,7 +298,7 @@ func hide_card_tooltip(card: Card) -> void:
 func attacker_attacks(attacker: Card, player : int):
 	var attacker_label_offset = Vector2(0, attacker.size.y / 2 + 20) if player == Definitions.PLAYER_ONE else Vector2(0, -(attacker.size.y / 2 + 20))
 	attacker_status.text = "Attacking!"
-	attacker_status.add_theme_color_override("font_color", Color("#FF7D78"))
+	attacker_status.add_theme_color_override("font_color", Color("#FF9B63"))
 	attacker_status.global_position = attacker.global_position + attacker_label_offset
 	attacker_status.show()
 
@@ -306,9 +306,9 @@ func show_combat_status(card: Card, player: int, status_label: Label, message: S
 	status_label.text = message
 	match message:
 		"Attacking!":
-			status_label.add_theme_color_override("font_color", Color("#FF7D78"))
+			status_label.add_theme_color_override("font_color", Color("#FF9B63"))
 		"Blocked!":
-			status_label.add_theme_color_override("font_color", Color("#69CCF0"))
+			status_label.add_theme_color_override("font_color", Color("#79EBCB"))
 		_:
 			status_label.remove_theme_color_override("font_color")
 	status_label.reset_size()

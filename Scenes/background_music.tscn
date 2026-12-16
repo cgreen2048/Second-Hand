@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dko1fov66l5ga"]
+
+[ext_resource type="AudioStream" uid="uid://chpyuwtmkcwk1" path="res://Assets/Sounds/TitleScreen.mp3" id="1_pu4hd"]
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" unique_id=1049237519]
+process_mode = 3
+stream = ExtResource("1_pu4hd")
+volume_db = -24.0
+autoplay = true
+mix_target = 1

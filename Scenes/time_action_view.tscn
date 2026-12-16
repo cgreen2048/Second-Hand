@@ -5,7 +5,7 @@ content_margin_left = 10.0
 content_margin_top = 3.0
 content_margin_right = 10.0
 content_margin_bottom = 5.0
-bg_color = Color(0.12, 0.12, 0.13, 1)
+bg_color = Color(0.19607843, 0.078431375, 0, 1)
 border_width_left = 2
 border_color = Color(0.66, 0.52, 0.26, 1)
 
@@ -31,9 +31,9 @@ layout_mode = 2
 theme_override_constants/separation = 3
 
 [node name="TemporalCollapseButton" type="Button" parent="Actions/TemporalCollapse/Details" unique_id=2057958213]
-mouse_default_cursor_shape = 2
 unique_name_in_owner = true
 layout_mode = 2
+mouse_default_cursor_shape = 2
 theme_override_colors/font_hover_color = Color(1, 0.9, 0.66, 1)
 theme_override_font_sizes/font_size = 16
 text = "Temporal Collapse"
@@ -45,7 +45,7 @@ mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 12
 theme_override_font_sizes/bold_font_size = 12
 bbcode_enabled = true
-text = "Spend [b][color=#4EA847]1 action[/color][/b] and reduce your health to [b][color=#D65B5B]1 HP[/color][/b]. Survive [b][color=#FFB333]3 turns[/color][/b] to win. You cannot use Time Actions again."
+text = "Spend [b][color=#4EA847]1 action[/color][/b] and reduce your time to [b][color=#D65B5B]1 Hour[/color][/b]. Survive [b][color=#FFB333]3 turns[/color][/b] to win. You cannot use Time Actions again."
 fit_content = true
 scroll_active = false
 
@@ -58,9 +58,9 @@ layout_mode = 2
 theme_override_constants/separation = 3
 
 [node name="BorrowedTimeButton" type="Button" parent="Actions/BorrowedTime/Details" unique_id=536887713]
-mouse_default_cursor_shape = 2
 unique_name_in_owner = true
 layout_mode = 2
+mouse_default_cursor_shape = 2
 theme_override_colors/font_hover_color = Color(1, 0.9, 0.66, 1)
 theme_override_font_sizes/font_size = 16
 text = "Borrowed Time"
@@ -85,9 +85,9 @@ layout_mode = 2
 theme_override_constants/separation = 3
 
 [node name="TimeStopButton" type="Button" parent="Actions/TimeStop/Details" unique_id=119878750]
-mouse_default_cursor_shape = 2
 unique_name_in_owner = true
 layout_mode = 2
+mouse_default_cursor_shape = 2
 theme_override_colors/font_hover_color = Color(1, 0.9, 0.66, 1)
 theme_override_font_sizes/font_size = 16
 text = "Time Stop"
@@ -99,7 +99,7 @@ mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 12
 theme_override_font_sizes/bold_font_size = 12
 bbcode_enabled = true
-text = "Pay [b][color=#D65B5B]2 HP[/color][/b] and spend [b][color=#4EA847]1 action[/color][/b] to freeze a board slot for [b][color=#FFB333]2 turns[/color][/b]. Frozen slots cannot be used and their card effects pause."
+text = "Pay [b][color=#D65B5B]2 Hours[/color][/b] and spend [b][color=#4EA847]1 action[/color][/b] to freeze a board slot for [b][color=#FFB333]2 turns[/color][/b]. Frozen slots cannot be used and their card effects pause."
 fit_content = true
 scroll_active = false
 
@@ -112,9 +112,9 @@ layout_mode = 2
 theme_override_constants/separation = 3
 
 [node name="TimeRewindButton" type="Button" parent="Actions/TimeRewind/Details" unique_id=520440687]
-mouse_default_cursor_shape = 2
 unique_name_in_owner = true
 layout_mode = 2
+mouse_default_cursor_shape = 2
 theme_override_colors/font_hover_color = Color(1, 0.9, 0.66, 1)
 theme_override_font_sizes/font_size = 16
 text = "Time Rewind"
@@ -126,6 +126,6 @@ mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 12
 theme_override_font_sizes/bold_font_size = 12
 bbcode_enabled = true
-text = "Select a board slot and rewind the slot to an [b][color=#FFB333]earlier state[/color][/b]."
+text = "Pay [b][color=#D65B5B]3 Hours[/color][/b] and spend [b][color=#4EA847]1 action[/color][/b] to elect a board slot and rewind the slot to an [b][color=#FFB333]earlier action state[/color][/b]."
 fit_content = true
 scroll_active = false

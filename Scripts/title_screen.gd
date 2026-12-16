@@ -8,7 +8,7 @@ extends Control
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Input.set_custom_mouse_cursor(
-		preload("res://textures/cursor_click.png"),
+		preload("res://Textures/Cursors/cursor_click.png"),
 		Input.CURSOR_POINTING_HAND,
 		Vector2(3, 2) # Example: use your sprite's fingertip coordinates.
 	)
@@ -20,7 +20,7 @@ func _ready() -> void:
 	
 
 func _on_play_match_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://game_manager.tscn")
+	get_tree().change_scene_to_file("res://Scenes/game_match.tscn")
 
 func _on_how_to_play_button_pressed() -> void:
 	menu_overlay.open_menu(&"how_to_play")

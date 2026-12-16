@@ -1,14 +1,47 @@
 [gd_scene format=3 uid="uid://2nesockg3ilr"]
 
-[ext_resource type="Texture2D" uid="uid://bs6oqte61755i" path="res://textures/CardSlot.png" id="1_qx3y6"]
+[ext_resource type="Texture2D" uid="uid://bs6oqte61755i" path="res://textures/GameplayTextures/CardSlot.png" id="1_qx3y6"]
 [ext_resource type="Script" uid="uid://csw27qg3xysmk" path="res://Scripts/card_slot_3d.gd" id="1_script"]
-[ext_resource type="Texture2D" uid="uid://bmfsa7f3uxygd" path="res://textures/CardSlotHighlight.png" id="3_nfi2q"]
-[ext_resource type="Texture2D" uid="uid://dylj7w1h6xd71" path="res://textures/CardSlotAttackingMarker.png" id="4_oeeh2"]
-[ext_resource type="Texture2D" uid="uid://b1fyjnjasuf0o" path="res://textures/Clock.png" id="5_j7obe"]
-[ext_resource type="Texture2D" uid="uid://bcq3e3m3bhsuf" path="res://textures/CardSlotTimeActionMarker.png" id="6_time_action"]
+[ext_resource type="Texture2D" uid="uid://bmfsa7f3uxygd" path="res://textures/GameplayTextures/CardSlotHighlight.png" id="3_nfi2q"]
+[ext_resource type="Texture2D" uid="uid://dylj7w1h6xd71" path="res://textures/GameplayTextures/CardSlotAttackingMarker.png" id="4_oeeh2"]
+[ext_resource type="Texture2D" uid="uid://dhcmbi7tgywux" path="res://textures/GameplayTextures/HPClock.png" id="6_khurf"]
+[ext_resource type="Texture2D" uid="uid://bcq3e3m3bhsuf" path="res://textures/GameplayTextures/CardSlotTimeActionMarker.png" id="6_time_action"]
+[ext_resource type="Texture2D" uid="uid://oovwkjux4ype" path="res://textures/GameplayTextures/TimeRewindMarker.png" id="7_rewind"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_slot"]
-size = Vector3(0.44, 0.01, 0.62)
+size = Vector3(0.44, 0.62, 0.01)
+
+[sub_resource type="Shader" id="Shader_marker_color"]
+code = "shader_type spatial;
+render_mode unshaded, cull_disabled;
+uniform sampler2D marker_mask : filter_nearest;
+uniform vec4 marker_color : source_color;
+
+void fragment() {
+	ALBEDO = marker_color.rgb;
+	ALPHA = texture(marker_mask, UV).a * COLOR.a;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_attack"]
+render_priority = 0
+shader = SubResource("Shader_marker_color")
+shader_parameter/marker_mask = ExtResource("4_oeeh2")
+shader_parameter/marker_color = Color(1, 0.60784316, 0.3882353, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_block"]
+render_priority = 0
+shader = SubResource("Shader_marker_color")
+shader_parameter/marker_mask = ExtResource("3_nfi2q")
+shader_parameter/marker_color = Color(0.4745098, 0.92156863, 0.79607844, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s27h3"]
+resource_local_to_scene = true
+transparency = 1
+shading_mode = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_h4g8a"]
+size = Vector3(0.44, 0.62, 0.001)
 
 [node name="CardSlot" type="Area3D" unique_id=1652353684]
 collision_layer = 2
@@ -19,53 +52,64 @@ script = ExtResource("1_script")
 shape = SubResource("BoxShape3D_slot")
 
 [node name="Slot" type="Sprite3D" parent="." unique_id=144608146]
-transform = Transform3D(0.24444446, 0, 0, 0, 1, 0, 0, 0, 0.23396225, 0, 0.001, 0)
-axis = 1
+transform = Transform3D(0.244, 0, 0, 0, 0.234, 0, 0, 0, 1, 0, 0.001, 0)
 texture_filter = 0
 texture = ExtResource("1_qx3y6")
 
-[node name="BlockingMarker" type="Sprite3D" parent="." unique_id=2119283127]
-transform = Transform3D(1.1818181, 0, 0, 0, 1, 0, 0, 0, 1.0781249, -0.00399209, 0.002, -0.0062016295)
-visible = false
-axis = 1
-texture_filter = 0
-texture = ExtResource("3_nfi2q")
-
 [node name="AttackingMarker" type="Sprite3D" parent="." unique_id=1223294106]
-transform = Transform3D(0.050048124, 0, 0, 0, 1, 0, 0, 0, 0.0462657, 0, 0.003, 0)
+transform = Transform3D(0.05, 0, 0, 0, 0.046, 0, 0, 0, 1, 0, 0.003, 0.003)
 visible = false
-axis = 1
+material_override = SubResource("ShaderMaterial_attack")
 texture_filter = 0
 texture = ExtResource("4_oeeh2")
 
-[node name="TimeActionMarker" type="Sprite3D" parent="." unique_id=368572135]
-transform = Transform3D(1.1818181, 0, 0, 0, 1, 0, 0, 0, 1.0781249, -0.0024032593, 0, -0.0072095394)
+[node name="BlockingMarker" type="Sprite3D" parent="." unique_id=2119283127]
+transform = Transform3D(1.182, 0, 0, 0, 1.078, 0, 0, 0, 1, -0.004, 0.002, 0.003)
 visible = false
-axis = 1
+material_override = SubResource("ShaderMaterial_block")
+texture_filter = 0
+texture = ExtResource("3_nfi2q")
+
+[node name="TimeActionMarker" type="Sprite3D" parent="." unique_id=368572135]
+transform = Transform3D(1.182, 0, 0, 0, 1.078, 0, 0, 0, 1, -0.002, 0, 0.003)
+visible = false
 texture_filter = 0
 texture = ExtResource("6_time_action")
 
-[node name="TimeStopped" type="Sprite3D" parent="." unique_id=1346358729]
-transform = Transform3D(0.025, 0, 0, 0, 1, 0, 0, 0, 0.025, -0.0027298033, 0.0049998807, 0.0013608932)
+[node name="TimeStoppedMarker" type="Sprite3D" parent="." unique_id=1346358729]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.006)
 visible = false
-axis = 1
+pixel_size = 0.0002
 texture_filter = 0
-texture = ExtResource("5_j7obe")
+texture = ExtResource("6_khurf")
 
-[node name="TimeStoppedLabel" type="Label3D" parent="." unique_id=1557354625]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.006, 0)
-visible = false
-pixel_size = 0.01
-modulate = Color(0, 0, 0, 1)
+[node name="TimeStoppedLabel" type="Label3D" parent="TimeStoppedMarker" unique_id=178849574]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0076740086, 0.0010000002)
+pixel_size = 0.001
+render_priority = 1
+modulate = Color(0.43137255, 0.16862746, 0.16862746, 1)
 text = "2"
-font_size = 18
+font_size = 200
 outline_size = 0
 
-[node name="RewindLabel" type="Label3D" parent="." unique_id=1347423359]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.008, -0.4)
+[node name="TimeRewindMarker" type="Sprite3D" parent="." unique_id=372678458]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.006)
 visible = false
-pixel_size = 0.01
-modulate = Color(1, 0.7019608, 0.2, 1)
-text = "Rewind: 1"
-font_size = 12
-outline_size = 3
+pixel_size = 0.0005
+texture_filter = 0
+texture = ExtResource("7_rewind")
+
+[node name="TimeRewindLabel" type="Label3D" parent="TimeRewindMarker" unique_id=1807364916]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.005481437, 0.0010000002)
+pixel_size = 0.001
+render_priority = 1
+modulate = Color(0.43137255, 0.16862746, 0.16862746, 1)
+text = "2"
+font_size = 168
+outline_size = 0
+
+[node name="TimeActionFlash" type="MeshInstance3D" parent="." unique_id=1334152670]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.0031738281)
+visible = false
+material_override = SubResource("StandardMaterial3D_s27h3")
+mesh = SubResource("BoxMesh_h4g8a")

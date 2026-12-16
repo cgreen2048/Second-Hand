@@ -1,42 +1,11 @@
 [gd_resource type="Theme" format=3 uid="uid://cc23e448d1mgd"]
 
+[ext_resource type="StyleBox" uid="uid://82dawajx4u33" path="res://Styles/OverlayButtonStyleBox.tres" id="1_normal"]
+[ext_resource type="StyleBox" uid="uid://uycvbp3fpybc" path="res://Styles/OverlayButtonPressedStyleBox.tres" id="2_pressed"]
+[ext_resource type="StyleBox" uid="uid://5vcw1lim3frc" path="res://Styles/OverlayButtonHoverStyleBox.tres" id="3_hover"]
+[ext_resource type="StyleBox" uid="uid://qgkj128cgu4f" path="res://Styles/OverlayButtonHoverPressedStyleBox.tres" id="4_hover_pressed"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5flk4"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(0.1, 0.1, 0.1, 1)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-corner_detail = 5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0w02d"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(0.225, 0.225, 0.225, 1)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-corner_detail = 5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lye54"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-corner_detail = 5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aj3a2"]
 content_margin_left = 4.0
 content_margin_top = 4.0
 content_margin_right = 4.0
@@ -52,7 +21,7 @@ corner_detail = 5
 Button/colors/font_disabled_color = Color(0.4875, 0.4875, 0.4875, 1)
 Button/font_sizes/font_size = 16
 Button/styles/disabled = SubResource("StyleBoxFlat_5flk4")
-Button/styles/hover = SubResource("StyleBoxFlat_0w02d")
-Button/styles/hover_pressed = SubResource("StyleBoxFlat_lye54")
-Button/styles/normal = SubResource("StyleBoxFlat_aj3a2")
-Button/styles/pressed = SubResource("StyleBoxFlat_lye54")
+Button/styles/hover = ExtResource("3_hover")
+Button/styles/hover_pressed = ExtResource("4_hover_pressed")
+Button/styles/normal = ExtResource("1_normal")
+Button/styles/pressed = ExtResource("2_pressed")

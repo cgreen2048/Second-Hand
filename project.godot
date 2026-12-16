@@ -11,25 +11,27 @@ config_version=5
 [application]
 
 config/name="Second Hand"
-run/main_scene="res://title_screen.tscn"
+run/main_scene="res://Scenes/title_screen.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
+
+[autoload]
+
+BackgroundMusic="*res://Scenes/background_music.tscn"
 
 [display]
 
 window/size/viewport_width=640
 window/size/viewport_height=480
+window/size/mode=2
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 mouse_cursor/custom_image="uid://d0d54hujj28g6"
-
-[filesystem]
-
-import/blender/enabled=false
 
 [gui]
 
 theme/default_theme_scale=0.7
 theme/custom="res://Styles/button_theme.tres"
+theme/custom_font="uid://cy8m4y7cjp5ho"
 
 [input]
 
@@ -51,3 +53,4 @@ E={
 [rendering]
 
 rendering_device/driver.windows="d3d12"
+textures/vram_compression/import_etc2_astc=true

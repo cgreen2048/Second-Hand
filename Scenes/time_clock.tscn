@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://gtog3sykqmf6"]
 
-[ext_resource type="Texture2D" uid="uid://b1fyjnjasuf0o" path="res://textures/Clock.png" id="1_euvtf"]
+[ext_resource type="Texture2D" uid="uid://b1fyjnjasuf0o" path="res://textures/GameplayTextures/Clock.png" id="1_euvtf"]
 
 [node name="TimeClock" type="TextureRect" unique_id=1768242278]
 custom_minimum_size = Vector2(24, 24)

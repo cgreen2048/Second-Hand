@@ -33,7 +33,7 @@ func add_card(new_card: Card3D, yaw_angle = null) -> Card3D:
 	cards.append(new_card)
 	new_card.setup(new_card.definition_id, owner_player)
 
-	new_card.rotation = Vector3(-PI / 2.0, yaw_angle, 0.0)
+	new_card.rotation = Vector3(Card3D.FACE_DOWN_PITCH, yaw_angle, 0.0)
 	new_card.position.y = (cards.size() + 0.5) * LAYER_CLEARANCE
 
 	_update_pick_shape()

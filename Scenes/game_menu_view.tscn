@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://bfgid3f2aids"]
 
-[ext_resource type="StyleBox" uid="uid://bmvcgjsfcr3fb" path="res://Styles/TitleScreenButtonStyle.tres" id="1_2vjaj"]
 [ext_resource type="Script" uid="uid://djx41wj4hgvbs" path="res://Scripts/game_menu_view.gd" id="1_o45gk"]
 
 [node name="Control" type="Control" unique_id=1351729966]
@@ -28,19 +27,16 @@ theme_override_constants/separation = 16
 mouse_default_cursor_shape = 2
 custom_minimum_size = Vector2(200, 44)
 layout_mode = 2
-theme_override_styles/normal = ExtResource("1_2vjaj")
 text = "How to Play"
 
 [node name="MainMenu" type="Button" parent="GameMenu" unique_id=38678433]
 mouse_default_cursor_shape = 2
 custom_minimum_size = Vector2(200, 44)
 layout_mode = 2
-theme_override_styles/normal = ExtResource("1_2vjaj")
 text = "Main Menu"
 
 [node name="QuitGame" type="Button" parent="GameMenu" unique_id=1792755163]
 mouse_default_cursor_shape = 2
 custom_minimum_size = Vector2(200, 44)
 layout_mode = 2
-theme_override_styles/normal = ExtResource("1_2vjaj")
 text = "Quit Game"

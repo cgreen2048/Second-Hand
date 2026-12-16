@@ -1,0 +1,130 @@
+[gd_scene format=3 uid="uid://xtikgcc8c5ju"]
+
+[ext_resource type="Script" uid="uid://c4ujh4h5gpoam" path="res://Scripts/title_screen.gd" id="1_twnyg"]
+[ext_resource type="Texture2D" uid="uid://cdphqvx1aaa4y" path="res://textures/TitleBackground.jpg" id="2_55kwv"]
+[ext_resource type="PackedScene" uid="uid://cvmwcfd3sst2g" path="res://Scenes/menu_overlay.tscn" id="3_12m1t"]
+[ext_resource type="Texture2D" uid="uid://dsjfcas6l310f" path="res://textures/SecondHandClock.png" id="4_6vd4x"]
+
+[sub_resource type="Theme" id="Theme_ak2if"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1s85s"]
+font_size = 72
+font_color = Color(0.70980394, 0.6509804, 0.25882354, 1)
+outline_size = 2
+outline_color = Color(0.2, 0.14117648, 0.12156863, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_h4g8a"]
+font_size = 72
+font_color = Color(0.70980394, 0.6509804, 0.25882354, 1)
+outline_size = 2
+outline_color = Color(0.2, 0.14117648, 0.12156863, 1)
+
+[node name="TitleScreen" type="Control" unique_id=864519727]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_twnyg")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1498372750]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_55kwv")
+
+[node name="TitleScreenButtonBox" type="VBoxContainer" parent="." unique_id=492683048]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.82900006
+anchor_right = 0.5
+anchor_bottom = 0.82900006
+offset_top = -97.92001
+offset_bottom = 0.07998657
+grow_horizontal = 2
+grow_vertical = 0
+theme = SubResource("Theme_ak2if")
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="PlayMatch" type="Button" parent="TitleScreenButtonBox" unique_id=2072104488]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_outline_color = Color(0.65882355, 0.52156866, 0.25882354, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 32
+text = "Play Match"
+
+[node name="HowToPlay" type="Button" parent="TitleScreenButtonBox" unique_id=559944958]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 32
+text = "How To Play"
+
+[node name="QuitGame" type="Button" parent="TitleScreenButtonBox" unique_id=1766485047]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 32
+text = "Quit Game"
+
+[node name="MenuOverlay" parent="." unique_id=1499543413 instance=ExtResource("3_12m1t")]
+visible = false
+layout_mode = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1729132725]
+z_index = 2
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.15
+anchor_right = 0.5
+anchor_bottom = 0.15
+offset_left = -136.5
+offset_right = 136.5
+offset_bottom = 62.0
+grow_horizontal = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="Sec" type="Label" parent="HBoxContainer" unique_id=466985815]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Sec"
+label_settings = SubResource("LabelSettings_1s85s")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WatchSlot" type="Control" parent="HBoxContainer" unique_id=1086460997]
+custom_minimum_size = Vector2(36, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/WatchSlot" unique_id=24056257]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.056
+anchor_top = -0.93500006
+anchor_right = 1.1110001
+anchor_bottom = 0.93500006
+offset_left = 0.016000032
+offset_top = -0.04499054
+offset_right = 0.0039978027
+offset_bottom = 0.04499054
+mouse_filter = 2
+texture = ExtResource("4_6vd4x")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ndHand" type="Label" parent="HBoxContainer" unique_id=1025547901]
+layout_mode = 2
+text = "nd Hand"
+label_settings = SubResource("LabelSettings_h4g8a")
+horizontal_alignment = 1
+vertical_alignment = 1
